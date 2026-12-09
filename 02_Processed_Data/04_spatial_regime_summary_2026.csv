@@ -1,0 +1,12 @@
+site_id,public_region_label,elevation_m,barometric_pressure_hpa,full_mean_hi_f,full_peak_hi_f,day_temp_f,day_rh_pct,day_hi_f,day_hi_boost_f,day_vpd_hpa,day_wet_bulb_f,night_temp_f,night_rh_pct,night_hi_f,night_mixing_ratio_g_kg,night_wet_bulb_f,pct_night_hi_ge_75,elevation_ft,macro_regime
+MSANDS,Magic Sands Area (Kona),12.19,1011.79,84.26,105.84,85.44,67.92,93.15,7.71,13.5,76.78,76.38,77.33,77.89,15.21,71.05,78.36,40.0,Leeward (Kona / Waikoloa)
+HOMEDIA,Kealakehe (Kona),176.78,992.19,80.68,107.34,83.21,67.82,88.42,5.21,12.73,74.67,73.47,79.81,74.32,14.53,68.92,44.68,580.0,Leeward (Kona / Waikoloa)
+Waikoloa,Waikoloa Village,381.0,968.31,79.71,105.15,85.07,57.84,89.06,3.99,17.72,73.18,72.57,74.04,73.02,13.36,66.65,29.05,1250.0,Leeward (Kona / Waikoloa)
+RedRoad,Lower Puna Coastal,15.24,1011.42,79.11,115.25,80.5,82.26,86.01,5.51,6.53,76.1,73.49,92.45,74.92,16.52,71.84,48.26,50.0,Windward (Puna / Hilo / Kohala)
+Naalehu,Naalehu (Kau),205.74,988.78,77.21,106.5,79.1,78.24,82.34,3.25,7.54,73.74,72.0,85.96,72.94,14.9,68.89,28.01,675.0,Ka'u Transition (Na'alehu)
+NKohala,North Kohala,164.59,993.63,77.16,105.8,78.92,79.69,82.39,3.47,7.12,73.9,72.41,89.65,73.56,15.69,70.14,32.52,540.0,Windward (Puna / Hilo / Kohala)
+LOEA,Pepeekeo / North Hilo,128.02,997.96,76.43,99.4,78.71,80.3,81.94,3.22,6.81,73.89,71.35,91.42,72.48,15.38,69.51,21.76,420.0,Windward (Puna / Hilo / Kohala)
+Kanaka,Pahoa,201.17,989.32,75.68,102.44,77.82,88.47,81.29,3.47,4.0,75.03,70.92,98.69,72.34,16.53,70.64,23.73,660.0,Windward (Puna / Hilo / Kohala)
+Kendra,Hilo Residential,289.56,978.94,71.4,100.46,74.87,86.06,76.83,1.95,4.46,71.56,66.7,94.32,67.5,13.81,65.58,0.58,950.0,Windward (Puna / Hilo / Kohala)
+Waimea,Waimea,813.82,919.23,69.88,93.88,75.61,76.45,77.13,1.53,7.48,69.84,64.43,92.93,64.94,13.36,63.03,0.0,2670.0,Upcountry Mauka (Volcano / Waimea)
+Molly,Volcano / Upper Mauka Residential,1143.0,883.27,64.27,82.49,67.25,91.09,67.96,0.71,2.21,65.29,61.19,98.14,61.62,13.11,60.84,0.0,3750.0,Upcountry Mauka (Volcano / Waimea)

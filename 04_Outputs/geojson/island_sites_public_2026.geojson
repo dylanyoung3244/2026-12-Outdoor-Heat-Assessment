@@ -1,0 +1,270 @@
+{
+  "type": "FeatureCollection",
+  "name": "OSCER_2026_Hawaii_Island_Heat_Assessment_Public",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.972,
+          19.594
+        ]
+      },
+      "properties": {
+        "public_region_label": "Magic Sands Area (Kona)",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 12.19,
+        "nearest_mesonet_id": "246",
+        "mean_temp_f": 80.17,
+        "mean_rh_pct": 73.71,
+        "mean_hi_f": 84.26,
+        "peak_hi_f": 109.13,
+        "mean_wet_bulb_f": 73.56,
+        "hrs_caution_80f": 1482.25,
+        "hrs_extreme_90f": 707.5,
+        "pct_night_hi_75": 78.01
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.994,
+          19.654
+        ]
+      },
+      "properties": {
+        "public_region_label": "Kealakehe (Kona)",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 176.78,
+        "nearest_mesonet_id": "241",
+        "mean_temp_f": 77.93,
+        "mean_rh_pct": 74.71,
+        "mean_hi_f": 80.68,
+        "peak_hi_f": 107.76,
+        "mean_wet_bulb_f": 71.68,
+        "hrs_caution_80f": 1063.5,
+        "hrs_extreme_90f": 399.5,
+        "pct_night_hi_75": 44.36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.793,
+          19.925
+        ]
+      },
+      "properties": {
+        "public_region_label": "Waikoloa Village",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 381.0,
+        "nearest_mesonet_id": "254",
+        "mean_temp_f": 77.88,
+        "mean_rh_pct": 67.21,
+        "mean_hi_f": 79.71,
+        "peak_hi_f": 109.47,
+        "mean_wet_bulb_f": 69.48,
+        "hrs_caution_80f": 974.0,
+        "hrs_extreme_90f": 417.0,
+        "pct_night_hi_75": 28.94
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -154.84,
+          19.431
+        ]
+      },
+      "properties": {
+        "public_region_label": "Lower Puna Coastal",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 15.24,
+        "nearest_mesonet_id": "204",
+        "mean_temp_f": 76.25,
+        "mean_rh_pct": 88.47,
+        "mean_hi_f": 79.11,
+        "peak_hi_f": 118.85,
+        "mean_wet_bulb_f": 73.55,
+        "hrs_caution_80f": 720.0,
+        "hrs_extreme_90f": 235.75,
+        "pct_night_hi_75": 48.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.5861,
+          19.0637
+        ]
+      },
+      "properties": {
+        "public_region_label": "Naalehu (Kau)",
+        "coordinate_precision": "exact_public_venue",
+        "elevation_m": 205.74,
+        "nearest_mesonet_id": "231",
+        "mean_temp_f": 75.35,
+        "mean_rh_pct": 82.3,
+        "mean_hi_f": 77.21,
+        "peak_hi_f": 108.43,
+        "mean_wet_bulb_f": 71.18,
+        "hrs_caution_80f": 552.75,
+        "hrs_extreme_90f": 90.0,
+        "pct_night_hi_75": 28.56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.825,
+          20.229
+        ]
+      },
+      "properties": {
+        "public_region_label": "North Kohala",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 164.59,
+        "nearest_mesonet_id": "258",
+        "mean_temp_f": 75.17,
+        "mean_rh_pct": 85.46,
+        "mean_hi_f": 77.16,
+        "peak_hi_f": 109.5,
+        "mean_wet_bulb_f": 71.76,
+        "hrs_caution_80f": 548.25,
+        "hrs_extreme_90f": 69.0,
+        "pct_night_hi_75": 33.02
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.094,
+          19.843
+        ]
+      },
+      "properties": {
+        "public_region_label": "Pepeekeo / North Hilo",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 128.02,
+        "nearest_mesonet_id": "212",
+        "mean_temp_f": 74.51,
+        "mean_rh_pct": 86.92,
+        "mean_hi_f": 76.43,
+        "peak_hi_f": 101.32,
+        "mean_wet_bulb_f": 71.47,
+        "hrs_caution_80f": 490.75,
+        "hrs_extreme_90f": 76.75,
+        "pct_night_hi_75": 22.66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -154.937,
+          19.504
+        ]
+      },
+      "properties": {
+        "public_region_label": "Pahoa",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 201.17,
+        "nearest_mesonet_id": "204",
+        "mean_temp_f": 73.6,
+        "mean_rh_pct": 95.02,
+        "mean_hi_f": 75.68,
+        "peak_hi_f": 112.99,
+        "mean_wet_bulb_f": 72.43,
+        "hrs_caution_80f": 333.75,
+        "hrs_extreme_90f": 88.25,
+        "pct_night_hi_75": 23.87
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.135,
+          19.701
+        ]
+      },
+      "properties": {
+        "public_region_label": "Hilo Residential",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 289.56,
+        "nearest_mesonet_id": "281",
+        "mean_temp_f": 70.15,
+        "mean_rh_pct": 91.23,
+        "mean_hi_f": 71.4,
+        "peak_hi_f": 104.75,
+        "mean_wet_bulb_f": 68.2,
+        "hrs_caution_80f": 179.25,
+        "hrs_extreme_90f": 30.5,
+        "pct_night_hi_75": 0.52
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.673,
+          20.033
+        ]
+      },
+      "properties": {
+        "public_region_label": "Waimea",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 813.82,
+        "nearest_mesonet_id": "252",
+        "mean_temp_f": 68.99,
+        "mean_rh_pct": 86.33,
+        "mean_hi_f": 69.88,
+        "peak_hi_f": 96.37,
+        "mean_wet_bulb_f": 65.86,
+        "hrs_caution_80f": 224.5,
+        "hrs_extreme_90f": 14.25,
+        "pct_night_hi_75": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -155.251,
+          19.435
+        ]
+      },
+      "properties": {
+        "public_region_label": "Volcano / Upper Mauka Residential",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 1143.0,
+        "nearest_mesonet_id": "201",
+        "mean_temp_f": 63.71,
+        "mean_rh_pct": 95.53,
+        "mean_hi_f": 64.27,
+        "peak_hi_f": 85.1,
+        "mean_wet_bulb_f": 62.76,
+        "hrs_caution_80f": 1.25,
+        "hrs_extreme_90f": 0.0,
+        "pct_night_hi_75": 0.0
+      }
+    }
+  ]
+}

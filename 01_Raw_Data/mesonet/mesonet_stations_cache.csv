@@ -1,0 +1,110 @@
+station_id,name,full_name,lat,lng,elevation,vegh,skn,nws_id,status,location,timezone
+0115,Piiholo,Piʻiholo,20.8415,-156.2948,637,0.1,434.11,017HI,active,hawaii,Pacific/Honolulu
+0116,Keokea,Kēōkea,20.7067,-156.3554,871,0.1,267.11,016HI,active,hawaii,Pacific/Honolulu
+0118,Pulehu,Pūlehu,20.79532,-156.35991,427,0,322.2,042HI,active,hawaii,Pacific/Honolulu
+0119,Kula Ag,Kula Agricultural Experiment Station,20.757889,-156.320028,964,0.1,324.6,001HI,active,hawaii,Pacific/Honolulu
+0121,Lipoa,Līpoa,20.7458333,-156.4305556,88,0.02,260.3,039HI,active,hawaii,Pacific/Honolulu
+0122,Kaehu,Kaʻehu,20.909167,-156.489444,6,0,484.2,071HI,active,hawaii,Pacific/Honolulu
+0131,Lahaina WTP,Lahaina Water Treatment Plant,20.89072,-156.65493,244,0.1,361.3,036HI,active,hawaii,Pacific/Honolulu
+0132,Olowalu,Olowalu,20.82078,-156.6152,54,1,297.1,055HI,active,hawaii,Pacific/Honolulu
+0133,Honolua,Honolua,21.0012,-156.62267,170,1,494.1,059HI,active,hawaii,Pacific/Honolulu
+0134,Hanaula,Hanaʻula,20.84100,-156.55450,1215,1,247.21,058HI,active,hawaii,Pacific/Honolulu
+0141,Auwahi,Auwahi,20.644222,-156.342056,1177,2,253,028HI,active,hawaii,Pacific/Honolulu
+0143,Nakula,Nākula,20.674736,-156.233487,1632,0.7,257.11,,active,hawaii,Pacific/Honolulu
+0144,Kahikinui,Kahikinui,20.633945,-156.273889,713,0.3,254.11,019HI,active,hawaii,Pacific/Honolulu
+0145,Upper Kahikinui,Upper Kahikinui,20.644215,-156.284703,1034,0.1,254.12,032HI,active,hawaii,Pacific/Honolulu
+0151,Park HQ,Haleakalā Park Headquarters,20.759806,-156.248167,2114,1,339.4,002HI,active,hawaii,Pacific/Honolulu
+0152,Nene Nest,Nēnē Nest,20.738194,-156.245833,2593,0.1,339.5,013HI,active,hawaii,Pacific/Honolulu
+0153,Summit,Haleakalā Summit,20.710361,-156.25675,2984,0,339.6,003HI,active,hawaii,Pacific/Honolulu
+0154,Waikamoi,Waikamoi,20.773636,-156.222311,1935,1,341.7,020HI,active,hawaii,Pacific/Honolulu
+0155,EMI Base Yard,East Maui Irrigation Company Base Yard,20.890997,-156.212316,210,0.05,446.2,048HI,active,hawaii,Pacific/Honolulu
+0156,West Kuiaha,West Kuiaha Road,20.90433,-156.306715,242,0.05,486.8,066HI,active,hawaii,Pacific/Honolulu
+0157,Hoolawa,Hoʻolawa,20.906941,-156.243774,177,0,441.2,081HI,active,hawaii,Pacific/Honolulu
+0160,Kuiki,Kuiki,20.712186,-156.134742,2299,1.5,279.1,070HI,active,hawaii,Pacific/Honolulu
+0161,Pohaku Palaha,Pōhaku Pālaha,20.730574,-156.141316,2460,0.5,279,043HI,active,hawaii,Pacific/Honolulu
+0162,Treeline,Treeline,20.734315,-156.123354,2235,,,,planned,hawaii,Pacific/Honolulu
+0164,Big Bog,Big Bog,20.726514,-156.092308,1652,,,,planned,hawaii,Pacific/Honolulu
+0165,Hamoa,Hāmoa,20.719497,-156.002356,106,0.05,283,023HI,active,hawaii,Pacific/Honolulu
+0166,Kipahulu VC,Kīpahulu Visitors Center,20.661092,-156.044767,29,0.33,258.7,052HI,active,hawaii,Pacific/Honolulu
+0201,Nahuku,Nāhuku,19.415215,-155.238394,1202,19.2,54.8,004HI,active,hawaii,Pacific/Honolulu
+0202,Keaau,Keaʻau,19.6061748,-155.0515231,182,0,92.11,033HI,active,hawaii,Pacific/Honolulu
+0203,Olaa,ʻŌlaʻa,19.478399,-155.214969,1043,,,,planned,hawaii,Pacific/Honolulu
+0204,Pahoa,Pāhoa,19.501169,-154.943731,175,0,64.1,047HI,active,hawaii,Pacific/Honolulu
+0211,Kanakaleonui,Kanakaleonui,19.845036,-155.362586,2352,0.5,126.2,022HI,active,hawaii,Pacific/Honolulu
+0212,Kulaimano,Kulaʻimano,19.834341,-155.122435,260,0.02,141.1,021HI,active,hawaii,Pacific/Honolulu
+0213,Piihonua,Piʻihonua,19.7064059,-155.1873737,606,0.01,84.1,040HI,active,hawaii,Pacific/Honolulu
+0214,Waipunalei,Waipunalei,19.9090639,-155.332875,1654,0.33,124.3,057HI,active,hawaii,Pacific/Honolulu
+0215,Hakalau,Hakalau,19.786173,-155.314264,,,,,planned,hawaii,Pacific/Honolulu
+0216,Punahoa,Punahoa,19.68865,-155.23145,,,,,planned,hawaii,Pacific/Honolulu
+0221,Kaluamakani,Kaluamakani,19.9153271,-155.5002897,1880,0.5,105.1,053HI,active,hawaii,Pacific/Honolulu
+0222,Aipalaoa,Aipalaoa,19.8541197,-155.5915919,2039,0.5,102.9,054HI,active,hawaii,Pacific/Honolulu
+0223,Naohuleelua,Nāʻōhuleʻelua,19.664467,-155.705311,,,,,planned,hawaii,Pacific/Honolulu
+0224,Puuheewai,Puʻuheʻewai,19.629045,-155.566923,,,,,planned,hawaii,Pacific/Honolulu
+0225,Alaekila,Alaekila,20.042368,-155.408793,,,,,planned,hawaii,Pacific/Honolulu
+0231,Kaiholena,Kaiholena,19.16877,-155.57035,631,0.5,12.16,018HI,active,hawaii,Pacific/Honolulu
+0232,Kahilipalinui,Kahilipalinui,19.044023,-155.57921,,,,,planned,hawaii,Pacific/Honolulu
+0233,Ka Lae,Ka Lae,18.953,-155.689,,,,,planned,hawaii,Pacific/Honolulu
+0234,Kahuku,Kahuku,19.052519,-155.69205,,,,,planned,hawaii,Pacific/Honolulu
+0235,Manuka,Manukā,19.05934,-155.852,108,2,23.3,067HI,active,hawaii,Pacific/Honolulu
+0241,Keahuolu,Keahuolū,19.668669,-155.957474,537,0,68.61,029HI,active,hawaii,Pacific/Honolulu
+0242,Kaiaulu Puuwaawaa,Kaiāulu Puʻuwaʻawaʻa,19.77241,-155.83118,1161,0.2,94.6,034HI,active,hawaii,Pacific/Honolulu
+0243,Kona Hema,Kona Hema,19.2068247,-155.8109802,1283,0,23.1,035HI,active,hawaii,Pacific/Honolulu
+0244,Kealakekua,Kealakekua,19.505859,-155.762429,1840,0,77.11,050HI,active,hawaii,Pacific/Honolulu
+0245,Kipuka Nui,Kīpuka Nui,19.5087559,-155.8445347,1176,0.2,77.12,051HI,inactive,hawaii,Pacific/Honolulu
+0246,Kona Ag,Kona Research Station,19.5335322,-155.9263885,446,0.1,73.35,068HI,active,hawaii,Pacific/Honolulu
+0247,Kipahoehoe,Kipahoehoe,19.2312376,-155.8681021,,,,,planned,hawaii,Pacific/Honolulu
+0248,Kauhuku Mauka,Kauhuku Mauka,19.382805,-155.74623,,,,,planned,hawaii,Pacific/Honolulu
+0251,Kehena,Kehena Ditch Cabin,20.122834,-155.749329,1158,0.6,181.3,025HI,active,hawaii,Pacific/Honolulu
+0252,Lalamilo,Lālāmilo,20.019528,-155.677085,802,0,191.41,027HI,active,hawaii,Pacific/Honolulu
+0253,Puuloa,Puʻuloa,20.0621502,-155.7511354,1026,0.15,148.61,062HI,active,hawaii,Pacific/Honolulu
+0254,Kawaihae,Kawaihae,20.0240444,-155.807983,113,0,98.3,063HI,active,hawaii,Pacific/Honolulu
+0255,Waipoo,Waipoʻo,20.099334,-155.696415,1381,3,185.8,064HI,active,hawaii,Pacific/Honolulu
+0256,Mealani,Mealani Research Station,20.0394972,-155.6083761,879,0.05,201.31,069HI,active,hawaii,Pacific/Honolulu
+0257,Io,ʻIo,20.19367,-155.80635,538,1,177.2,074HI,active,hawaii,Pacific/Honolulu
+0258,Iole,ʻIole,20.241549,-155.779528,52,0.1,177.1,075HI,active,hawaii,Pacific/Honolulu
+0259,Puuoli,Puʻuoli,19.830955,-155.699863,,,,,planned,hawaii,Pacific/Honolulu
+0260,Puanui,Puanui,20.145059,-155.889468,,,,,planned,hawaii,Pacific/Honolulu
+0281,IPIF,Institute of Pacific Islands Forestry,19.69748,-155.0954,112,0.1,87.9,005HI,active,hawaii,Pacific/Honolulu
+0282,Spencer,Spencer,19.96358,-155.25014,469,1,132.2,006HI,active,hawaii,Pacific/Honolulu
+0283,Laupahoehoe,Laupāhoehoe,19.93217,-155.29129,1152,27,127.5,007HI,active,hawaii,Pacific/Honolulu
+0286,Palamanui,Pālamanui,19.73756,-155.99582,264,1.3,69.25,008HI,active,hawaii,Pacific/Honolulu
+0287,Mamalahoa,Māmalahoa,19.80258,-155.850629,603,1.3,93.13,009HI,active,hawaii,Pacific/Honolulu
+0288,Puuwaawaa,Puʻuwaʻawaʻa,19.725393,-155.873917,1654,21,70.7,010HI,active,hawaii,Pacific/Honolulu
+0301,Awehi,‘Āwehi,20.797162,-156.85488,753,0,688.1,079HI,active,hawaii,Pacific/Honolulu
+0302,Maunalei Mauka,Maunalei Mauka,20.849,-156.90258,539,0.1,698.1,,active,hawaii,Pacific/Honolulu
+0411,Keopukaloa,Keōpukaloa,21.145283,-156.729459,187,0.2,598.1,030HI,active,hawaii,Pacific/Honolulu
+0412,Honoulimaloo,Honoulimaloʻo,21.131411,-156.758626,402,2,598.2,031HI,active,hawaii,Pacific/Honolulu
+0413,Ualapue,ʻUalapuʻe,21.066782,-156.830634,,,,,planned,hawaii,Pacific/Honolulu
+0414,Pepeopae,Pēpēʻōpae ,21.1191,-156.90066,,,,,planned,hawaii,Pacific/Honolulu
+0421,Kualapuu,Kualapuʻu,21.151872,-157.053235,259,0.05,531.2,072HI,active,hawaii,Pacific/Honolulu
+0422,Naiwa,Nāʻiwa,21.128209,-157.082404,68,0.5,525.2,073HI,active,hawaii,Pacific/Honolulu
+0431,Anapuka,Anapuka,21.215984,-157.241786,68,0.2,550.4,045HI,active,hawaii,Pacific/Honolulu
+0501,Lyon,Lyon Arboretum,21.333,-157.8025,151,0.1,785.12,011HI,active,hawaii,Pacific/Honolulu
+0502,Nuuanu Res 1,Nuʻuanu Reservoir Number 1,21.339124,-157.836859,117,0.1,775.11,012HI,active,hawaii,Pacific/Honolulu
+0503,Upper Waolani,Upper Waolani,21.34666,-157.83641,202,0.5,775.12,037HI,active,hawaii,Pacific/Honolulu
+0504,Waolani,Waolani,21.33756,-157.84092,98,0.1,775.13,038HI,active,hawaii,Pacific/Honolulu
+0505,Napuumaia,Nāpuʻumaiʻa,21.35489,-157.83063,508,1.3,775.14,041HI,active,hawaii,Pacific/Honolulu
+0506,Kalawahine,Kalāwahine,21.34522,-157.80556,506,1.3,784.11,046HI,active,hawaii,Pacific/Honolulu
+0520,Kaala Repeater,Kaʻala Repeater,,,,,,,inactive,hawaii,Pacific/Honolulu
+0521,Kaala,Kaʻala,21.50675,-158.144861,1205,3,844.5,026HI,active,hawaii,Pacific/Honolulu
+0522,Palikea,Palikea,21.41584,-158.09930,897,,,,planned,hawaii,Pacific/Honolulu
+0531,Kaluanui Ridge,Kaluanui Ridge,21.30491,-157.70302,239,0.05,724.23,061HI,active,hawaii,Pacific/Honolulu
+0532,Palolo Mauka,Pālolo Mauka,21.33536,-157.77658,714,1,718.8,077HI,inactive,hawaii,Pacific/Honolulu
+0533,Maunawili Palawai,Maunawili Pālāwai,21.36827,-157.76272,14,0,790.12,078HI,active,hawaii,Pacific/Honolulu
+0534,Kapiolani CC,Kapiʻolani Community College,21.2722409,-157.7998616,73,0.05,715.5,,active,hawaii,Pacific/Honolulu
+0541,Kaaawa Makai,Kaʻaʻawa Makai,21.540352,-157.845041,3,0.1,886.12,049HI,active,hawaii,Pacific/Honolulu
+0542,Poamoho LZ,Poamoho Connex Landing Zone,21.53106,-157.96613,542,,,,planned,hawaii,Pacific/Honolulu
+0543,Poamoho Summit,Poamoho Summit,21.52732,-157.92056,788,,,,planned,hawaii,Pacific/Honolulu
+0544,Waiawa,Waiawa,21.46897,-157.88992,645,,,,planned,hawaii,Pacific/Honolulu
+0551,Kalahee Ridge,Kalaheʻe Ridge,21.63252,-158.04065,197,0,892.3,056HI,active,hawaii,Pacific/Honolulu
+0552,Laie,Lāʻie,21.64573,-157.93069,7,0.05,903.5,080HI,active,hawaii,Pacific/Honolulu
+0601,Waipa,Waipā,22.202647,-159.518833,5,0.1,1117.11,014HI,active,hawaii,Pacific/Honolulu
+0602,Common Ground,Common Ground,22.197439,-159.42123,112,0.1,1132.11,015HI,active,hawaii,Pacific/Honolulu
+0603,Lower Limahuli,Lower Limahuli,22.219805,-159.575195,31,0.3,1116.2,024HI,active,hawaii,Pacific/Honolulu
+0604,Upper Limahuli,Upper Limahuli,22.18454,-159.582659,994,,,,planned,hawaii,Pacific/Honolulu
+0611,Kealia,Keālia,22.128016,-159.336382,148,0.5,1102.3,065HI,active,hawaii,Pacific/Honolulu
+0621,Lawai NTBG,Lāwaʻi National Tropical Botanical Garden,21.905295,-159.510395,106,0.1,934.2,044HI,active,hawaii,Pacific/Honolulu
+0631,Polihale,Polihale,22.07487,-159.76204,7,,,,planned,hawaii,Pacific/Honolulu
+0632,Kitano Reservoir,Kitano Reservoir,22.01968,-159.67723,546,,,,planned,hawaii,Pacific/Honolulu
+0641,Hanamaulu,Hanamāʻulu,22.018201,-159.437989,225,0.3,1054.11,060HI,active,hawaii,Pacific/Honolulu
+0642,Powerline Trail,Powerline Trail,22.113562,-159.438786,651,,,,planned,hawaii,Pacific/Honolulu

@@ -1,0 +1,13 @@
+serial_number,site_id,display_name,public_region_label,is_public_location,status,latitude,longitude,elevation_ft,elevation_m,deploy_hst,retrieve_hst,nearest_mesonet_id,micro_exposure
+22246200,MSANDS,Magic Sands Coordinator Residence,Magic Sands Area (Kona),false,active,19.5936,-155.9715,40,,2026-07-21 13:50:00,2026-12-02 12:30:00,0246,Residential shaded mount
+22330721,Waikoloa,Waikoloa Coordinator Residence,Waikoloa Village,false,active,19.9287,-155.7865,1250,,2026-07-16 11:20:00,2026-12-03 08:45:00,0254,Residential shaded mount
+22330724,RedRoad,Red Road Coordinator Residence,Lower Puna Coastal,false,active,19.4312,-154.8510,50,,2026-07-16 11:20:00,2026-12-04 11:15:00,0204,Residential porch shade
+22330725,Waimea,Waimea Coordinator Residence,Waimea,false,active,20.0234,-155.6728,2670,,2026-07-15 11:25:00,2026-12-03 09:45:00,0252,Residential shaded mount
+22330728,Naalehu,Naalehu Hongwanji Mission,Naalehu (Kau),true,active,19.0637,-155.5861,675,,2026-07-17 11:20:00,2026-12-02 12:30:00,0231,Buddhist temple covered walkway
+22330729,HOMEDIA,Hope DIA-mend Coordinator Residence,Kealakehe (Kona),false,active,19.6642,-155.9863,580,,2026-08-15 06:00:00,2026-12-02 10:45:00,0241,Residential shaded mount
+22330730,Kendra,Kendra Residence,Hilo Residential,false,active,19.7050,-155.1250,950,,2026-08-06 09:20:00,2026-12-04 10:45:00,0281,Residential shaded eave
+22330736,NKohala,North Kohala Coordinator Residence,North Kohala,false,active,20.2392,-155.8306,540,,2026-07-15 12:40:00,2026-12-03 09:45:00,0258,Residential shaded mount
+22330737,Kanaka,Kanaka Haaheo Coordinator Residence,Pahoa,false,active,19.4952,-154.9458,660,,2026-07-16 10:15:00,2026-12-04 11:15:00,0204,Residential shaded mount
+22330741,LOEA,LOEA Coordinator Residence,Pepeekeo / North Hilo,false,active,19.8350,-155.1020,420,,2026-07-20 14:25:00,2026-12-04 11:15:00,0212,Residential shaded mount
+22330722,Molly,Molly Residence,Volcano / Upper Mauka Residential,false,active,19.4300,-155.2400,3750,,2026-08-13 08:15:00,2026-12-08 08:15:00,0201,Residential shaded mount
+PENDING_LAURA,Laura,Laura Residence,Hilo Residential,false,pending,,,400,,,,0281,Residential shaded mount
