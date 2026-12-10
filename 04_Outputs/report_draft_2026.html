@@ -189,7 +189,6 @@
   </div>
 </div>
 
-<div class="section-break"></div>
 <h2>Executive Summary: The Hawaiʻi Island Microclimate Paradox</h2>
 <p>Across eleven active HOBO MX2302A monitoring sites spanning from sea level (40 ft at Magic Sands Area in Kona and 50 ft in Lower Puna) up to 3,750 ft in upper mauka Volcano/Hawaiʻi Island, ambient thermal stress is governed by two competing physical regimes: <strong>leeward sensible heat retention</strong> and <strong>windward moisture/humidity trapping</strong>.</p>
 <p>Rather than daytime peak air temperature alone, <strong>nocturnal heat and humidity persistence</strong> poses the sharpest day-to-day discomfort penalty for uncooled homes in coastal Kona (78.0% of nighttime hours at or above 75°F Heat Index at Magic Sands; 44.4% at Kealakehe) and low-elevation windward coastal sites (48.5% at Lower Puna Coastal). Conversely, higher-elevation sites achieve substantial nocturnal relief, with stifle-free nights (0.0% of nighttime hours at or above 75°F Heat Index) at Waimea (2,670 ft) and Volcano / Upper Mauka (3,750 ft), and near-complete relief (0.5%) at Hilo Residential (950 ft).</p>
@@ -199,21 +198,16 @@
 <li><strong>Elevation-Aware Guidance:</strong> Calibrate household and hub expectations by elevation and moisture regime rather than applying uniform sea-level assumptions.</li>
 <li><strong>Living Roster &amp; Reproducibility:</strong> Twelve loggers were deployed/assigned in the 2026 campaign (11 active through early December 2026; 1 pending for Laura). Re-running the pipeline automatically refreshes all island tables, charts, and scorecards once Laura&#x27;s logger is offloaded.</li>
 </ul>
-<div class="section-break"></div>
 <h2>Methodology, Psychrometrics, &amp; QA/QC Rigor</h2>
 <p>Each logger housed a temperature/RH probe inside an RS3-B solar radiation shield logging at 15-minute intervals in Hawaii Standard Time (HST, UTC-10). Raw HOBOconnect exports were normalized to timezone-aware ISO-8601 timestamps, stripped of vehicle transit and indoor staging/office tails, and audited for physical sensor anomalies (such as scrubbing probe lockup rows where relative humidity dropped to 0% / dew point hit -273°C).</p>
 <p>Because standard heat index charts assume sea-level barometric pressure (1013.25 hPa), Phase 1 computes site-specific standard atmospheric barometric pressure from elevation (z in meters) and solves for altitude-corrected psychrometric properties including thermodynamic wet-bulb temperature, actual vapor pressure, vapor pressure deficit (VPD), and water vapor mixing ratio (g/kg).</p>
-<div class="section-break"></div>
 <h2>Regional Microclimates &amp; Synoptic Case Studies</h2>
 <p>During the 108-day simultaneous overlap window (August 16 to December 1, 2026), daytime peak warmth (10:00 AM–4:00 PM HST) is dominated by leeward dry-bulb heating and higher VPD (e.g., Waikoloa Village at 85.1°F daytime mean temp and 17.72 hPa VPD; Magic Sands at 85.4°F), whereas windward sites such as Pahoa (88.5% daytime RH, 4.00 hPa VPD) and Lower Puna Coastal (82.3% daytime RH) combine moderate temperatures with high moisture loads that drive sharp afternoon Heat Index spikes (up to 118.9°F peak HI at Lower Puna Coastal).</p>
 <p>Synoptically, mid-August 2026 captures a sharp regional contrast around Hurricane Lala (August 15–16): rainband cloud cover and high moisture dampened windward peak Heat Index on August 15, whereas leeward Kona sites experienced a pronounced rebound/spike on August 16 as drying downslope/subsidence warmth returned.</p>
-<div class="section-break"></div>
 <h2>The Built-Environment Penalty (Hawaiʻi Mesonet Integration)</h2>
 <p>Pairing hourly HOBO averages with nearby UH Manoa / HCDP Hawaiʻi Mesonet towers and subtracting expected elevation lapse offset isolates the lapse-adjusted built delta (dT_adj). Interpretation of dT_adj should account for station separation and elevation offset: near-colocated pairs such as Waimea vs. Lalamilo (0.62 km, +11.8 m elevation difference) and Kanaka vs. Pahoa (0.70 km, +26.2 m elevation difference) provide tight local comparisons, whereas wider/steeper pairs (such as Kona Ag at 446 m vs. Magic Sands at 12.2 m, or Kaiholena at 631 m vs. Naalehu at 205.7 m) carry larger topographic adjustments.</p>
-<div class="section-break"></div>
 <h2>Public Health Implications &amp; Nocturnal Sleep Deficit</h2>
 <p>Overnight hours (10:00 PM–6:00 AM HST) at or above 75°F Heat Index disrupt passive cooling and rest recovery, especially where warm air coincides with elevated moisture. In off-grid or non-AC Puna, Kau, and rural residential settings, high humidity and power reliability constraints make passive shade, ceiling/box airflow, and moisture management critical complements to daytime heat precautions.</p>
-<div class="section-break"></div>
 <h2>11-Site Scorecard &amp; Synthesis Matrix</h2>
 <p>All eleven active sites have generated 2-page host PDF scorecards in <code>04_Outputs/host_scorecards/</code> alongside anonymized regional comparisons in the island synthesis outputs (<code>03_island_overlap_comparison.csv</code> and <code>04_spatial_regime_summary_2026.csv</code>).</p>
 

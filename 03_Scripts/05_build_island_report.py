@@ -449,9 +449,6 @@ class IslandReportBuilder:
             else "# Executive Summary\n\nNarrative file not found."
         )
         narrative_html = self._markdown_to_html(narr_md)
-        narrative_html = narrative_html.replace(
-            "<h2>", '<div class="section-break"></div>\n<h2>'
-        )
 
         embedded_figs: list[dict[str, str]] = []
         for fname, title, caption in self.FIGURE_SPECS:
