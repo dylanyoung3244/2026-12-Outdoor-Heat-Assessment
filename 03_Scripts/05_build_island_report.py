@@ -30,7 +30,15 @@ from matplotlib.backends.backend_pdf import PdfPages
 import matplotlib.pyplot as plt
 import pandas as pd
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR: Path = (
+    Path(__file__).resolve().parent
+    if "__file__" in globals()
+    else (
+        Path.cwd() / "03_Scripts"
+        if (Path.cwd() / "03_Scripts").is_dir()
+        else Path.cwd()
+    )
+)
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
@@ -171,7 +179,7 @@ class IslandReportBuilder:
   }
   .fig-card img {
     max-width: 100%;
-    max-height: 3.6in;
+    max-height: 3.15in;
     width: auto;
     height: auto;
     display: inline-block;
@@ -337,7 +345,16 @@ class IslandReportBuilder:
         narrative_path: Optional[Path] = None,
         output_pdf_path: Optional[Path] = None,
     ) -> dict[str, object]:
-        """Compiles Markdown/HTML draft and renders the final report PDF."""
+        """Compiles Markdown/HTML draft and renders the final report PDF.
+
+        Args:
+            narrative_path: Optional override path to `report_narrative.md`.
+            output_pdf_path: Optional override path for the compiled PDF.
+
+        Returns:
+            Dictionary containing `pdf_path`, `html_path`, `engine`, and
+            `figure_count`.
+        """
         proc = self.workspace.processed_dir
         summary_df = pd.read_csv(
             proc / "02_site_thermal_summary.csv", dtype={"serial_number": str}
@@ -353,8 +370,9 @@ class IslandReportBuilder:
             else pd.DataFrame()
         )
         lapse_path = proc / "04_elevation_lapse_models_2026.csv"
-        lapse_df = pd.read_csv(lapse_path) if lapse_path.exists() else pd.DataFrame()
-
+        lapse_df = (
+            pd.read_csv(lapse_path) if lapse_path.exists() else pd.DataFrame()
+        )
         delta_path = proc / "04_mesonet_site_delta_summary_2026.csv"
         delta_df = (
             pd.read_csv(delta_path, dtype={"mesonet_station_id": str})
@@ -381,17 +399,6 @@ class IslandReportBuilder:
             if not lapse_df.empty
             else pd.DataFrame()
         )
-        lapse_val = (
-            f"{float(night_hi_model['lapse_f_per_1000ft'].iloc[0]):+.2f}"
-            if not night_hi_model.empty
-            else "N/A"
-        )
-        lapse_r2 = (
-            f"{float(night_hi_model['r_squared'].iloc[0]):.3f}"
-            if not night_hi_model.empty
-            else "N/A"
-        )
-
         kpis = {
             "active_sites": active_count,
             "total_manifest_sites": total_manifest,
@@ -416,8 +423,16 @@ class IslandReportBuilder:
             "max_peak_hi_site": str(peak_row["public_region_label"]),
             "max_night_pct": f"{float(night_row['pct_night_hi_75']):.1f}",
             "max_night_site": str(night_row["public_region_label"]),
-            "night_hi_lapse": lapse_val,
-            "night_hi_r2": lapse_r2,
+            "night_hi_lapse": (
+                f"{float(night_hi_model['lapse_f_per_1000ft'].iloc[0]):+.2f}"
+                if not night_hi_model.empty
+                else "N/A"
+            ),
+            "night_hi_r2": (
+                f"{float(night_hi_model['r_squared'].iloc[0]):.3f}"
+                if not night_hi_model.empty
+                else "N/A"
+            ),
         }
 
         narr_file = narrative_path or (
@@ -429,6 +444,9 @@ class IslandReportBuilder:
             else "# Executive Summary\n\nNarrative file not found."
         )
         narrative_html = self._markdown_to_html(narr_md)
+        narrative_html = narrative_html.replace(
+            "<h2>", '<div class="section-break"></div>\n<h2>'
+        )
 
         embedded_figs: list[dict[str, str]] = []
         for fname, title, caption in self.FIGURE_SPECS:
@@ -739,8 +757,11 @@ def main(argv: Optional[list[str]] = None) -> None:
     parser.add_argument("--output-pdf", type=Path, default=None)
     args, _ = parser.parse_known_args(argv)
 
+    anchor_file: Optional[Path] = (
+        Path(__file__).resolve() if "__file__" in globals() else None
+    )
     ws = ProjectWorkspace.resolve(
-        anchor_file=Path(__file__),
+        anchor_file=anchor_file,
         manifest_override=args.manifest,
     )
     builder = IslandReportBuilder(ws)

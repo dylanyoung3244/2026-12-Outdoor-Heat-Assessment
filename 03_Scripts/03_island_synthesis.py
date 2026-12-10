@@ -55,6 +55,83 @@ logging.basicConfig(
 LOGGER = logging.getLogger(__name__)
 
 
+def _place_non_overlapping_annotations(
+    ax: plt.Axes,
+    x_vals: np.ndarray,
+    y_vals: np.ndarray,
+    labels: list[str],
+    fontsize: float = 7.4,
+    xlim: Optional[tuple[float, float]] = None,
+    ylim: Optional[tuple[float, float]] = None,
+) -> None:
+    """Places point labels using bounding-box overlap checks and fallback nudges.
+
+    Args:
+        ax: Target Matplotlib Axes instance.
+        x_vals: Horizontal data coordinates for each point.
+        y_vals: Vertical data coordinates for each point.
+        labels: Text label corresponding to each `(x, y)` coordinate.
+        fontsize: Annotation font size in points.
+        xlim: Optional `(xmin, xmax)` limits applied before collision checks.
+        ylim: Optional `(ymin, ymax)` limits applied before collision checks.
+    """
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    if ylim is not None:
+        ax.set_ylim(*ylim)
+
+    ax.figure.canvas.draw()
+    renderer = ax.figure.canvas.get_renderer()
+    placed_boxes: list[object] = []
+
+    order = np.argsort(-np.asarray(y_vals, dtype=float))
+    offsets: list[tuple[float, float]] = [
+        (7.0, 4.0),
+        (7.0, -11.0),
+        (-6.0, 11.0),
+        (-6.0, -13.0),
+        (7.0, 19.0),
+        (-6.0, -21.0),
+        (10.0, 0.0),
+        (-12.0, 0.0),
+    ]
+
+    for idx in order:
+        x = float(x_vals[idx])
+        y = float(y_vals[idx])
+        text = str(labels[idx])
+        accepted = None
+
+        for dx, dy in offsets:
+            ann = ax.annotate(
+                text,
+                (x, y),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                fontsize=fontsize,
+                clip_on=True,
+            )
+            bbox = ann.get_window_extent(renderer=renderer).expanded(
+                1.04, 1.15
+            )
+            if not any(bbox.overlaps(prev) for prev in placed_boxes):
+                placed_boxes.append(bbox)
+                accepted = ann
+                break
+            ann.remove()
+
+        if accepted is None:
+            fallback = ax.annotate(
+                text,
+                (x, y),
+                xytext=(7.0, -10.0),
+                textcoords="offset points",
+                fontsize=fontsize,
+                clip_on=True,
+            )
+            placed_boxes.append(fallback.get_window_extent(renderer=renderer))
+
+
 class IslandSynthesisAggregator:
     """Aggregates host time-series packets into aligned island-wide datasets."""
 
@@ -569,25 +646,32 @@ class ProxyAndSynthesisVisualizer:
             linewidth=1.1,
             zorder=4,
         )
-        for _, row in overlap_summary.iterrows():
-            ax2.annotate(
-                str(row["public_region_label"]),
-                (row["elevation_m"] * 3.28084, row["pct_night_hi_75"]),
-                xytext=(6, 5),
-                textcoords="offset points",
-                fontsize=8.0,
-            )
         cbar = fig2.colorbar(sc, ax=ax2)
         cbar.set_label("Mean Relative Humidity (%)", fontweight="bold")
         ax2.set_xlabel("Site Elevation (feet above sea level)", fontweight="bold")
-        ax2.set_ylabel("% of Nighttime Hours (10 PM – 6 AM) >= 75°F HI", fontweight="bold")
+        ax2.set_ylabel(
+            "% of Nighttime Hours (10 PM – 6 AM) >= 75°F HI", fontweight="bold"
+        )
         ax2.set_title(
-            "Elevation Lapse vs. Overnight Humidity & Thermal Sleep Disruption (108-Day Overlap)",
+            "Elevation Lapse vs. Overnight Humidity & Thermal Sleep "
+            "Disruption (108-Day Overlap)",
             fontsize=11,
             fontweight="bold",
         )
         ax2.grid(True, linestyle="--", alpha=0.35)
         fig2.tight_layout()
+        _place_non_overlapping_annotations(
+            ax2,
+            elev_ft.to_numpy(),
+            overlap_summary["pct_night_hi_75"].to_numpy(),
+            [str(v) for v in overlap_summary["public_region_label"]],
+            fontsize=7.6,
+            xlim=(-150.0, 4450.0),
+            ylim=(
+                -6.0,
+                max(92.0, float(overlap_summary["pct_night_hi_75"].max()) + 10.0),
+            ),
+        )
         fig2.savefig(
             figures_dir / "03_elevation_vs_nighttime_deficit_2026.png",
             bbox_inches="tight",

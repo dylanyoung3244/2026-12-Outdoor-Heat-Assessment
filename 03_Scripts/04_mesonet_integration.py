@@ -97,6 +97,83 @@ def haversine_km(
     return 6371.0 * (2.0 * np.arcsin(np.sqrt(np.clip(a_val, 0.0, 1.0))))
 
 
+def _place_non_overlapping_annotations(
+    ax: plt.Axes,
+    x_vals: np.ndarray,
+    y_vals: np.ndarray,
+    labels: list[str],
+    fontsize: float = 7.4,
+    xlim: Optional[tuple[float, float]] = None,
+    ylim: Optional[tuple[float, float]] = None,
+) -> None:
+    """Places point labels using bounding-box overlap checks and fallback nudges.
+
+    Args:
+        ax: Target Matplotlib Axes instance.
+        x_vals: Horizontal data coordinates for each point.
+        y_vals: Vertical data coordinates for each point.
+        labels: Text label corresponding to each `(x, y)` coordinate.
+        fontsize: Annotation font size in points.
+        xlim: Optional `(xmin, xmax)` limits applied before collision checks.
+        ylim: Optional `(ymin, ymax)` limits applied before collision checks.
+    """
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    if ylim is not None:
+        ax.set_ylim(*ylim)
+
+    ax.figure.canvas.draw()
+    renderer = ax.figure.canvas.get_renderer()
+    placed_boxes: list[object] = []
+
+    order = np.argsort(-np.asarray(y_vals, dtype=float))
+    offsets: list[tuple[float, float]] = [
+        (7.0, 4.0),
+        (7.0, -11.0),
+        (-6.0, 11.0),
+        (-6.0, -13.0),
+        (7.0, 19.0),
+        (-6.0, -21.0),
+        (10.0, 0.0),
+        (-12.0, 0.0),
+    ]
+
+    for idx in order:
+        x = float(x_vals[idx])
+        y = float(y_vals[idx])
+        text = str(labels[idx])
+        accepted = None
+
+        for dx, dy in offsets:
+            ann = ax.annotate(
+                text,
+                (x, y),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                fontsize=fontsize,
+                clip_on=True,
+            )
+            bbox = ann.get_window_extent(renderer=renderer).expanded(
+                1.04, 1.15
+            )
+            if not any(bbox.overlaps(prev) for prev in placed_boxes):
+                placed_boxes.append(bbox)
+                accepted = ann
+                break
+            ann.remove()
+
+        if accepted is None:
+            fallback = ax.annotate(
+                text,
+                (x, y),
+                xytext=(7.0, -10.0),
+                textcoords="offset points",
+                fontsize=fontsize,
+                clip_on=True,
+            )
+            placed_boxes.append(fallback.get_window_extent(renderer=renderer))
+
+
 class SpatialRegimeAnalyzer:
     """Executes Phase 2 spatial regime, lapse-rate, and synoptic event EDA."""
 
@@ -280,22 +357,6 @@ class SpatialRegimeAnalyzer:
                 zorder=4,
             )
 
-        for _, row in regime_df.iterrows():
-            ax1.annotate(
-                f"{row['public_region_label']} ({int(row['elevation_ft'])} ft)",
-                (row["day_rh_pct"], row["day_temp_f"]),
-                xytext=(6, 4),
-                textcoords="offset points",
-                fontsize=7.6,
-            )
-            ax2.annotate(
-                f"{row['public_region_label']}",
-                (row["night_mixing_ratio_g_kg"], row["pct_night_hi_ge_75"]),
-                xytext=(6, 4),
-                textcoords="offset points",
-                fontsize=7.6,
-            )
-
         ax1.set_xlabel(
             "Daytime Mean Relative Humidity (10 AM - 4 PM, %)",
             fontweight="bold",
@@ -324,12 +385,48 @@ class SpatialRegimeAnalyzer:
         ax2.grid(True, linestyle="--", alpha=0.35)
 
         fig.suptitle(
-            "Phase 2 Spatial EDA — Windward vs. Leeward Psychrometric Regimes (108-Day Overlap)",
+            "Phase 2 Spatial EDA — Windward vs. Leeward Psychrometric "
+            "Regimes (108-Day Overlap)",
             fontsize=11.8,
             fontweight="bold",
             y=1.01,
         )
         fig.tight_layout()
+
+        rh_min = float(regime_df["day_rh_pct"].min())
+        rh_max = float(regime_df["day_rh_pct"].max())
+        t_min = float(regime_df["day_temp_f"].min())
+        t_max = float(regime_df["day_temp_f"].max())
+        mr_min = float(regime_df["night_mixing_ratio_g_kg"].min())
+        mr_max = float(regime_df["night_mixing_ratio_g_kg"].max())
+        night_max = float(regime_df["pct_night_hi_ge_75"].max())
+
+        ax1_labels = [
+            f"{row['public_region_label']} ({int(row['elevation_ft'])} ft)"
+            for _, row in regime_df.iterrows()
+        ]
+        ax2_labels = [
+            str(row["public_region_label"]) for _, row in regime_df.iterrows()
+        ]
+        _place_non_overlapping_annotations(
+            ax1,
+            regime_df["day_rh_pct"].to_numpy(),
+            regime_df["day_temp_f"].to_numpy(),
+            ax1_labels,
+            fontsize=7.3,
+            xlim=(rh_min - 5.0, min(102.0, rh_max + 13.0)),
+            ylim=(t_min - 2.5, t_max + 2.5),
+        )
+        _place_non_overlapping_annotations(
+            ax2,
+            regime_df["night_mixing_ratio_g_kg"].to_numpy(),
+            regime_df["pct_night_hi_ge_75"].to_numpy(),
+            ax2_labels,
+            fontsize=7.3,
+            xlim=(mr_min - 0.8, mr_max + 2.6),
+            ylim=(-6.0, max(92.0, night_max + 10.0)),
+        )
+
         fig.savefig(
             self.workspace.figures_dir
             / "04_windward_vs_leeward_psychrometrics_2026.png",
@@ -342,7 +439,8 @@ class SpatialRegimeAnalyzer:
     ) -> None:
         """Plots Daytime insolation scatter vs. tight Nighttime elevation lapse."""
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.2), dpi=220)
-        x_grid = np.linspace(0, 2800, 100)
+        max_elev = max(3900.0, float(regime_df["elevation_ft"].max()) + 150.0)
+        x_grid = np.linspace(0.0, max_elev, 100)
 
         ax1.scatter(
             regime_df["elevation_ft"],
@@ -371,14 +469,6 @@ class SpatialRegimeAnalyzer:
                 f"(R² = {day_row['r_squared']:.2f})"
             ),
         )
-        for _, r in regime_df.iterrows():
-            ax1.annotate(
-                str(r["public_region_label"]),
-                (r["elevation_ft"], r["day_temp_f"]),
-                xytext=(5, 4),
-                textcoords="offset points",
-                fontsize=7.5,
-            )
         ax1.set_xlabel("Site Elevation (ft)", fontweight="bold")
         ax1.set_ylabel(
             "Daytime Mean Air Temp (10 AM - 4 PM, °F)", fontweight="bold"
@@ -431,14 +521,6 @@ class SpatialRegimeAnalyzer:
             linewidth=1.1,
             label="Windward Sleep-Relief Zone (~950 ft)",
         )
-        for _, r in regime_df.iterrows():
-            ax2.annotate(
-                str(r["public_region_label"]),
-                (r["elevation_ft"], r["night_hi_f"]),
-                xytext=(5, 4),
-                textcoords="offset points",
-                fontsize=7.5,
-            )
         ax2.set_xlabel("Site Elevation (ft)", fontweight="bold")
         ax2.set_ylabel(
             "Nighttime Mean Heat Index (10 PM - 6 AM, °F)", fontweight="bold"
@@ -452,12 +534,43 @@ class SpatialRegimeAnalyzer:
         ax2.legend(loc="upper right", fontsize=7.8)
 
         fig.suptitle(
-            "Elevation Lapse Breakdown by Day vs. Tight Recovery Gradient by Night",
+            "Elevation Lapse Breakdown by Day vs. Tight Recovery Gradient "
+            "by Night",
             fontsize=11.8,
             fontweight="bold",
             y=1.01,
         )
         fig.tight_layout()
+
+        elev_vals = regime_df["elevation_ft"].to_numpy()
+        site_labels = [
+            str(r["public_region_label"]) for _, r in regime_df.iterrows()
+        ]
+        _place_non_overlapping_annotations(
+            ax1,
+            elev_vals,
+            regime_df["day_temp_f"].to_numpy(),
+            site_labels,
+            fontsize=7.3,
+            xlim=(-150.0, 4450.0),
+            ylim=(
+                float(regime_df["day_temp_f"].min()) - 3.0,
+                float(regime_df["day_temp_f"].max()) + 3.0,
+            ),
+        )
+        _place_non_overlapping_annotations(
+            ax2,
+            elev_vals,
+            regime_df["night_hi_f"].to_numpy(),
+            site_labels,
+            fontsize=7.3,
+            xlim=(-150.0, 4450.0),
+            ylim=(
+                float(regime_df["night_hi_f"].min()) - 3.0,
+                float(regime_df["night_hi_f"].max()) + 3.0,
+            ),
+        )
+
         fig.savefig(
             self.workspace.figures_dir
             / "04_lapse_rate_day_vs_night_2026.png",
@@ -468,7 +581,7 @@ class SpatialRegimeAnalyzer:
     def _plot_hurricane_lala_and_synchronicity(
         self, daily_df: pd.DataFrame
     ) -> None:
-        """Plots Aug 14-19 Hurricane Lala rainband cooling vs. Kona foehn spike."""
+        """Plots Aug 14-19 Hurricane Lala rainband cooling vs. Kona spike."""
         lala = daily_df[
             (daily_df["date_hst"] >= "2026-08-14")
             & (daily_df["date_hst"] <= "2026-08-19")
@@ -487,6 +600,10 @@ class SpatialRegimeAnalyzer:
             ("Pepeekeo / North Hilo", "#0284c7", "-.", 1.7),
             ("Waimea", "#6366f1", ":", 1.8),
         ]
+        peak_x: list[float] = []
+        peak_y: list[float] = []
+        peak_labels: list[str] = []
+
         for reg_label, color, lstyle, lwidth in highlight_sites:
             sub = lala[lala["public_region_label"] == reg_label].sort_values(
                 "plot_dt"
@@ -501,28 +618,53 @@ class SpatialRegimeAnalyzer:
                     marker="o",
                     label=reg_label,
                 )
+                if reg_label in {"Kealakehe (Kona)", "Magic Sands Area (Kona)"}:
+                    aug16 = sub[sub["date_hst"] == "2026-08-16"]
+                    if not aug16.empty:
+                        val_y = float(aug16["hi_max_f"].iloc[0])
+                        peak_x.append(
+                            float(mdates.date2num(aug16["plot_dt"].iloc[0]))
+                        )
+                        peak_y.append(val_y)
+                        peak_labels.append(
+                            f"{reg_label.split(' ')[0]} {val_y:.1f}°F"
+                        )
 
         storm_dt = pd.Timestamp("2026-08-15")
         ax.axvline(storm_dt, color="#475569", linestyle="--", alpha=0.75)
         ax.text(
             storm_dt,
-            106.2,
+            113.8,
             " Aug 15: Hurricane Lala\n Rainband Saturation",
             fontsize=8,
             color="#334155",
             fontweight="bold",
+            va="top",
         )
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
         ax.set_ylabel("Daily Peak Heat Index (°F)", fontweight="bold")
         ax.set_xlabel("Date (2026 HST)", fontweight="bold")
         ax.set_title(
-            "Synoptic Case Study: Hurricane Lala Rainband Cooling (Aug 15) vs. Leeward Kona Downslope Spike (Aug 16)",
+            "Synoptic Case Study: Hurricane Lala Rainband Cooling (Aug 15) "
+            "vs. Leeward Kona Downslope Spike (Aug 16)",
             fontsize=10.3,
             fontweight="bold",
         )
         ax.grid(True, linestyle="--", alpha=0.35)
         ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=8.2)
+        ax.set_ylim(72.0, 115.0)
         fig.tight_layout()
+
+        if peak_x:
+            _place_non_overlapping_annotations(
+                ax,
+                np.asarray(peak_x, dtype=float),
+                np.asarray(peak_y, dtype=float),
+                peak_labels,
+                fontsize=7.5,
+                ylim=(72.0, 115.0),
+            )
+
         fig.savefig(
             self.workspace.figures_dir
             / "04_hurricane_lala_foehn_anomaly_2026.png",
