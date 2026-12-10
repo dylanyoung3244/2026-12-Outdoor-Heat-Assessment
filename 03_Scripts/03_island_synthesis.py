@@ -75,6 +75,8 @@ def _place_non_overlapping_annotations(
         xlim: Optional `(xmin, xmax)` limits applied before collision checks.
         ylim: Optional `(ymin, ymax)` limits applied before collision checks.
     """
+    from matplotlib.transforms import Bbox  # pylint: disable=import-outside-toplevel
+
     if xlim is not None:
         ax.set_xlim(*xlim)
     if ylim is not None:
@@ -82,50 +84,113 @@ def _place_non_overlapping_annotations(
 
     ax.figure.canvas.draw()
     renderer = ax.figure.canvas.get_renderer()
-    placed_boxes: list[object] = []
+    ax_box = ax.get_window_extent(renderer=renderer)
+    placed_boxes: list[Bbox] = []
+    legend = ax.get_legend()
+    if legend is not None:
+        placed_boxes.append(
+            legend.get_window_extent(renderer=renderer).expanded(1.03, 1.05)
+        )
+
+    point_boxes: list[Bbox] = []
+    for px_val, py_val in zip(x_vals, y_vals):
+        px_disp, py_disp = ax.transData.transform(
+            (float(px_val), float(py_val))
+        )
+        point_boxes.append(
+            Bbox.from_bounds(px_disp - 9.0, py_disp - 9.0, 18.0, 18.0)
+        )
+
+    def _in_bounds(bbox: Bbox) -> bool:
+        return (
+            bbox.x0 >= ax_box.x0 + 3.0
+            and bbox.x1 <= ax_box.x1 - 3.0
+            and bbox.y0 >= ax_box.y0 + 3.0
+            and bbox.y1 <= ax_box.y1 - 3.0
+        )
 
     order = np.argsort(-np.asarray(y_vals, dtype=float))
-    offsets: list[tuple[float, float]] = [
-        (7.0, 4.0),
-        (7.0, -11.0),
-        (-6.0, 11.0),
-        (-6.0, -13.0),
-        (7.0, 19.0),
-        (-6.0, -21.0),
-        (10.0, 0.0),
-        (-12.0, 0.0),
+    offsets: list[tuple[float, float, str]] = [
+        (8.0, 5.0, "left"),
+        (8.0, -11.0, "left"),
+        (-8.0, 5.0, "right"),
+        (-8.0, -11.0, "right"),
+        (8.0, 15.0, "left"),
+        (8.0, -18.0, "left"),
+        (-8.0, 15.0, "right"),
+        (-8.0, -18.0, "right"),
+        (11.0, 0.0, "left"),
+        (-11.0, 0.0, "right"),
+        (0.0, 12.0, "center"),
+        (0.0, -14.0, "center"),
+        (10.0, 23.0, "left"),
+        (-10.0, 23.0, "right"),
+        (10.0, -25.0, "left"),
+        (-10.0, -25.0, "right"),
+        (6.0, 32.0, "left"),
+        (-6.0, 32.0, "right"),
     ]
 
+    x_mid = 0.5 * sum(ax.get_xlim())
     for idx in order:
         x = float(x_vals[idx])
         y = float(y_vals[idx])
         text = str(labels[idx])
         accepted = None
 
-        for dx, dy in offsets:
-            ann = ax.annotate(
-                text,
-                (x, y),
-                xytext=(dx, dy),
-                textcoords="offset points",
-                fontsize=fontsize,
-                clip_on=True,
-            )
-            bbox = ann.get_window_extent(renderer=renderer).expanded(
-                1.04, 1.15
-            )
-            if not any(bbox.overlaps(prev) for prev in placed_boxes):
-                placed_boxes.append(bbox)
-                accepted = ann
+        for check_points in (True, False):
+            for dx, dy, ha in offsets:
+                ann = ax.annotate(
+                    text,
+                    (x, y),
+                    xytext=(dx, dy),
+                    textcoords="offset points",
+                    ha=ha,
+                    fontsize=fontsize,
+                    clip_on=True,
+                )
+                raw_bbox = ann.get_window_extent(renderer=renderer)
+                pad_bbox = raw_bbox.expanded(1.04, 1.15)
+                hits_label = any(
+                    pad_bbox.overlaps(prev) for prev in placed_boxes
+                )
+                hits_point = check_points and any(
+                    raw_bbox.overlaps(pt) for pt in point_boxes
+                )
+                if _in_bounds(raw_bbox) and not hits_label and not hits_point:
+                    if abs(dy) >= 15.0:
+                        ann.remove()
+                        ann = ax.annotate(
+                            text,
+                            (x, y),
+                            xytext=(dx, dy),
+                            textcoords="offset points",
+                            ha=ha,
+                            fontsize=fontsize,
+                            arrowprops={
+                                "arrowstyle": "-",
+                                "color": "#94a3b8",
+                                "lw": 0.6,
+                            },
+                            clip_on=True,
+                        )
+                    placed_boxes.append(pad_bbox)
+                    accepted = ann
+                    break
+                ann.remove()
+            if accepted is not None:
                 break
-            ann.remove()
 
         if accepted is None:
+            fb_dx, fb_dy, fb_ha = (
+                (-8.0, 4.0, "right") if x >= x_mid else (8.0, -10.0, "left")
+            )
             fallback = ax.annotate(
                 text,
                 (x, y),
-                xytext=(7.0, -10.0),
+                xytext=(fb_dx, fb_dy),
                 textcoords="offset points",
+                ha=fb_ha,
                 fontsize=fontsize,
                 clip_on=True,
             )

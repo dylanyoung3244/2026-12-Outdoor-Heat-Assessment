@@ -164,7 +164,7 @@ class IslandReportBuilder:
     page-break-after: avoid;
     break-after: avoid;
   }
-  p { margin-bottom: 8px; }
+  p { margin-bottom: 8px; orphans: 3; widows: 3; }
   ul { margin: 4px 0 10px 18px; }
   li { margin-bottom: 4px; }
   .fig-card {
@@ -238,7 +238,7 @@ class IslandReportBuilder:
     <div class="kpi warn">
       <div class="kpi-lbl">Max Night ≥75°F HI</div>
       <div class="kpi-num">{{ kpis.max_night_pct }}%</div>
-      <div class="kpi-sub">{{ kpis.max_night_site }} (10p–6a)</div>
+      <div class="kpi-sub">{{ kpis.max_night_site_short }} (10 PM–6 AM)</div>
     </div>
     <div class="kpi">
       <div class="kpi-lbl">Night HI Lapse Rate</div>
@@ -423,6 +423,11 @@ class IslandReportBuilder:
             "max_peak_hi_site": str(peak_row["public_region_label"]),
             "max_night_pct": f"{float(night_row['pct_night_hi_75']):.1f}",
             "max_night_site": str(night_row["public_region_label"]),
+            "max_night_site_short": (
+                "Magic Sands"
+                if "Magic Sands" in str(night_row["public_region_label"])
+                else str(night_row["public_region_label"])
+            ),
             "night_hi_lapse": (
                 f"{float(night_hi_model['lapse_f_per_1000ft'].iloc[0]):+.2f}"
                 if not night_hi_model.empty
