@@ -75,6 +75,7 @@ MACRO_REGIME_BY_SITE: dict[str, str] = {
     "Naalehu": "Ka'u Transition (Na'alehu)",
     "Waimea": "Upcountry Mauka (Volcano / Waimea)",
     "Molly": "Upcountry Mauka (Volcano / Waimea)",
+    "Laura": "Windward (Puna / Hilo / Kohala)",
 }
 
 
@@ -661,7 +662,7 @@ class SpatialRegimeAnalyzer:
             ("Kealakehe (Kona)", "#f97316", "-", 2.2),
             ("Waikoloa Village", "#eab308", "--", 1.8),
             ("Lower Puna Coastal", "#0f766e", "-", 2.0),
-            ("Pahoa", "#14b8a6", "--", 1.7),
+            ("Pāhoa", "#14b8a6", "--", 1.7),
             ("Pepeekeo / North Hilo", "#0284c7", "-.", 1.7),
             ("Waimea", "#6366f1", ":", 1.8),
         ]
@@ -673,6 +674,11 @@ class SpatialRegimeAnalyzer:
             sub = lala[lala["public_region_label"] == reg_label].sort_values(
                 "plot_dt"
             )
+            if sub.empty:
+                ascii_label = reg_label.replace("ā", "a")
+                sub = lala[
+                    lala["public_region_label"] == ascii_label
+                ].sort_values("plot_dt")
             if not sub.empty:
                 ax.plot(
                     sub["plot_dt"],

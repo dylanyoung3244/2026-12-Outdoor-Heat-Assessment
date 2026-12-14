@@ -745,7 +745,7 @@ class ProxyAndSynthesisVisualizer:
 
 
 class StaticWebExplorerGenerator:
-    """Compiles a zero-dependency interactive HTML Data Explorer via Jinja2."""
+    """Compiles an interactive HTML Data Explorer to 04_Outputs/web/index.html."""
 
     WEB_TEMPLATE: str = """<!DOCTYPE html>
 <html lang="en">
@@ -753,40 +753,101 @@ class StaticWebExplorerGenerator:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSCER 2026 Hawaiʻi Island Outdoor Heat Explorer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #2dd4bf;
+  }
   body {
-    background: #0f172a; color: #f8fafc;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-    margin: 0; padding: 24px 32px;
+    margin: 0;
+    padding: 20px 28px;
   }
   header {
-    border-bottom: 1px solid #334155; padding-bottom: 14px; margin-bottom: 20px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
   }
   .badge {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
-    color: #2dd4bf; font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    font-weight: 700;
   }
-  h1 { font-size: 22px; margin: 4px 0 0 0; color: #f8fafc; }
-  select {
-    background: #1e293b; color: #f8fafc; border: 1px solid #475569;
-    padding: 8px 14px; border-radius: 6px; font-size: 14px;
+  h1 { font-size: 22px; margin: 4px 0 0 0; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: #162032;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
   }
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px; margin-bottom: 20px;
+  label { font-size: 13px; color: #cbd5e1; }
+  select, input, button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid #475569;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  button { cursor: pointer; border-color: var(--accent); }
+  button:hover { background: #134e4a; }
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 960px) {
+    .top-grid { grid-template-columns: 1fr; }
+  }
+  #hubMap {
+    height: 330px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: start;
   }
   .card {
-    background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
   }
-  .card-lbl { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-  .card-val { font-size: 24px; font-weight: 700; color: #2dd4bf; margin-top: 4px; }
+  .card-lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .card-val { font-size: 22px; font-weight: 700; color: var(--accent); margin-top: 4px; }
   .panel {
-    background: #1e293b; border: 1px solid #334155; border-radius: 8px;
-    padding: 14px; margin-bottom: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
   }
-  footer { font-size: 12px; color: #64748b; margin-top: 14px; }
+  footer { font-size: 12px; color: #64748b; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -795,13 +856,44 @@ class StaticWebExplorerGenerator:
     <div class="badge">County of Hawaiʻi • OSCER Climate Resilience</div>
     <h1>2026 Outdoor Heat Monitoring Interactive Explorer</h1>
   </div>
-  <div>
-    <label for="regionSelect" style="font-size:13px;color:#cbd5e1;margin-right:8px;">Filter Region:</label>
-    <select id="regionSelect"></select>
+  <div style="display:flex;gap:8px;">
+    <button type="button" id="exportCsvBtn">Download Filtered CSV</button>
+    <button type="button" id="copyUrlBtn">Copy View Link</button>
   </div>
 </header>
 
-<div class="grid" id="kpiGrid"></div>
+<div class="controls">
+  <label>Primary Region:
+    <select id="primarySelect"></select>
+  </label>
+  <label>Overlay Region:
+    <select id="overlaySelect">
+      <option value="">None</option>
+    </select>
+  </label>
+  <label>Daily Metric:
+    <select id="dailyMetricSelect">
+      <option value="hi_max_f">Daily Max Heat Index (°F)</option>
+      <option value="hi_avg_f">Daily Mean Heat Index (°F)</option>
+      <option value="temp_avg_f">Daily Mean Dry-Bulb Temp (°F)</option>
+      <option value="wet_bulb_avg_f">Daily Mean Wet-Bulb (°F)</option>
+    </select>
+  </label>
+  <label>Display Mode:
+    <select id="modeSelect">
+      <option value="abs">Absolute</option>
+      <option value="delta">Delta vs. Primary Region</option>
+    </select>
+  </label>
+  <label>From: <input type="date" id="startDate"></label>
+  <label>To: <input type="date" id="endDate"></label>
+</div>
+
+<div class="top-grid">
+  <div id="hubMap"></div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+</div>
+
 <div class="panel"><div id="dailyChart" style="height:370px;"></div></div>
 <div class="panel"><div id="diurnalChart" style="height:340px;"></div></div>
 
@@ -813,53 +905,115 @@ class StaticWebExplorerGenerator:
 const SUMMARY = {{ summary_json | safe }};
 const DAILY = {{ daily_json | safe }};
 const DIURNAL = {{ diurnal_json | safe }};
+const SITES = {{ sites_json | safe }};
+const CARTO_KEY = {{ carto_key_json | safe }};
 
-const sel = document.getElementById("regionSelect");
-const allOpt = document.createElement("option");
-allOpt.value = "__ALL__";
-allOpt.textContent = "All Monitored Island Regions (Compare)";
-sel.appendChild(allOpt);
-SUMMARY.forEach(r => {
-  const o = document.createElement("option");
-  o.value = r.public_region_label;
-  o.textContent = `${r.public_region_label} (${Math.round(r.elevation_m * 3.28084)} ft)`;
-  sel.appendChild(o);
+const primarySel = document.getElementById("primarySelect");
+const overlaySel = document.getElementById("overlaySelect");
+const metricSel = document.getElementById("dailyMetricSelect");
+const modeSel = document.getElementById("modeSelect");
+const startDate = document.getElementById("startDate");
+const endDate = document.getElementById("endDate");
+
+const regions = SUMMARY.map(r => r.public_region_label);
+regions.forEach(reg => {
+  const row = SUMMARY.find(r => r.public_region_label === reg);
+  const ft = row && typeof row.elevation_m === "number"
+    ? ` (${Math.round(row.elevation_m * 3.28084)} ft)`
+    : "";
+  primarySel.add(new Option(`${reg}${ft}`, reg));
+  overlaySel.add(new Option(`${reg}${ft}`, reg));
 });
 
-function render(region) {
+const allDates = DAILY.map(d => String(d.date_hst).slice(0, 10)).filter(Boolean).sort();
+if (allDates.length) {
+  startDate.min = allDates[0];
+  endDate.max = allDates[allDates.length - 1];
+  startDate.value = allDates[0];
+  endDate.value = allDates[allDates.length - 1];
+}
+
+function filteredDaily(reg) {
+  return DAILY.filter(d => {
+    if (d.public_region_label !== reg) return false;
+    const day = String(d.date_hst).slice(0, 10);
+    return (!startDate.value || day >= startDate.value) &&
+           (!endDate.value || day <= endDate.value);
+  });
+}
+
+function render(activeReg) {
   const kpiDiv = document.getElementById("kpiGrid");
-  const rows = region === "__ALL__" ? SUMMARY : SUMMARY.filter(r => r.public_region_label === region);
-  const meanHI = (rows.reduce((a, b) => a + b.mean_hi_f, 0) / rows.length).toFixed(1);
-  const peakHI = Math.max(...rows.map(r => r.peak_hi_f)).toFixed(1);
-  const peakTW = Math.max(...rows.map(r => r.peak_wet_bulb_f)).toFixed(1);
-  const nightPct = (rows.reduce((a, b) => a + b.pct_night_hi_75, 0) / rows.length).toFixed(1);
+  const rows = SUMMARY.filter(r => r.public_region_label === activeReg);
+  const baseRow = rows[0] || SUMMARY[0] || {};
+  const pRows = filteredDaily(activeReg);
+  const metric = metricSel.value;
+  const mode = modeSel.value;
+  const oReg = overlaySel.value;
+
+  const meanHI = typeof baseRow.mean_hi_f === "number" ? `${baseRow.mean_hi_f.toFixed(1)}°F` : "N/A";
+  const peakHI = typeof baseRow.peak_hi_f === "number" ? `${baseRow.peak_hi_f.toFixed(1)}°F` : "N/A";
+  const peakTW = typeof baseRow.peak_wet_bulb_f === "number" ? `${baseRow.peak_wet_bulb_f.toFixed(1)}°F` : "N/A";
+  const nightPct = typeof baseRow.pct_night_hi_75 === "number" ? `${baseRow.pct_night_hi_75.toFixed(1)}%` : "N/A";
 
   kpiDiv.innerHTML = `
-    <div class="card"><div class="card-lbl">Mean Heat Index</div><div class="card-val">${meanHI}°F</div></div>
-    <div class="card"><div class="card-lbl">Peak Heat Index</div><div class="card-val" style="color:#f87171">${peakHI}°F</div></div>
-    <div class="card"><div class="card-lbl">Peak Altitude Wet-Bulb</div><div class="card-val">${peakTW}°F</div></div>
-    <div class="card"><div class="card-lbl">Night Hours ≥75°F HI</div><div class="card-val" style="color:#fbbf24">${nightPct}%</div></div>
+    <div class="card"><div class="card-lbl">Mean Heat Index</div><div class="card-val">${meanHI}</div></div>
+    <div class="card"><div class="card-lbl">Peak Heat Index</div><div class="card-val" style="color:#f87171">${peakHI}</div></div>
+    <div class="card"><div class="card-lbl">Peak Altitude Wet-Bulb</div><div class="card-val">${peakTW}</div></div>
+    <div class="card"><div class="card-lbl">Night Hours ≥75°F HI</div><div class="card-val" style="color:#fbbf24">${nightPct}</div></div>
   `;
 
-  const regions = region === "__ALL__" ? SUMMARY.map(r => r.public_region_label) : [region];
-  const dailyTraces = regions.map(reg => {
-    const pts = DAILY.filter(d => d.public_region_label === reg);
-    return {
-      x: pts.map(p => p.date_hst),
-      y: pts.map(p => p.hi_max_f),
+  const primaryMap = new Map(pRows.map(r => [r.date_hst, r[metric]]));
+  const dailyTraces = [
+    {
+      x: pRows.map(p => p.date_hst),
+      y: pRows.map(p => mode === "delta" ? 0 : p[metric]),
       mode: "lines",
-      name: reg
-    };
-  });
-  Plotly.newPlot("dailyChart", dailyTraces, {
-    title: "Daily Peak Heat Index (°F) Across 2026 Monitoring Season",
-    paper_bgcolor: "#1e293b", plot_bgcolor: "#1e293b",
-    font: {color: "#e2e8f0"},
-    xaxis: {gridcolor: "#334155"},
-    yaxis: {title: "Daily Max HI (°F)", gridcolor: "#334155"}
-  }, {responsive: true});
+      name: mode === "delta" ? `${activeReg} (Ref = 0)` : activeReg
+    }
+  ];
 
-  const diurnalTraces = regions.map(reg => {
+  if (oReg && oReg !== activeReg) {
+    const oRows = filteredDaily(oReg);
+    dailyTraces.push({
+      x: oRows.map(p => p.date_hst),
+      y: oRows.map(p => {
+        const val = p[metric];
+        if (mode === "delta" && primaryMap.has(p.date_hst) && typeof val === "number") {
+          return Number((val - primaryMap.get(p.date_hst)).toFixed(2));
+        }
+        return val;
+      }),
+      mode: "lines",
+      name: mode === "delta" ? `${oReg} Δ vs ${activeReg}` : oReg
+    });
+  }
+
+  const shapes = [];
+  if (metric.startsWith("hi_") && mode === "abs") {
+    [
+      { y: 80, color: "#facc15" },
+      { y: 90, color: "#fb923c" },
+      { y: 103, color: "#ef4444" }
+    ].forEach(t => {
+      shapes.push({
+        type: "line", xref: "paper", x0: 0, x1: 1, yref: "y", y0: t.y, y1: t.y,
+        line: { color: t.color, width: 1.5, dash: "dash" }
+      });
+    });
+  }
+
+  Plotly.newPlot("dailyChart", dailyTraces, {
+    title: `${metricSel.options[metricSel.selectedIndex].text} — ${activeReg}`,
+    paper_bgcolor: "#1e293b", plot_bgcolor: "#1e293b",
+    font: { color: "#e2e8f0" },
+    xaxis: { gridcolor: "#334155" },
+    yaxis: { title: metricSel.options[metricSel.selectedIndex].text, gridcolor: "#334155" },
+    shapes
+  }, { responsive: true });
+
+  const targetDiurnalRegs = oReg && oReg !== activeReg ? [activeReg, oReg] : [activeReg];
+  const diurnalTraces = targetDiurnalRegs.map(reg => {
     const pts = DIURNAL.filter(d => d.public_region_label === reg);
     return {
       x: pts.map(p => p.hour_of_day),
@@ -868,21 +1022,212 @@ function render(region) {
       name: reg
     };
   });
+
   Plotly.newPlot("diurnalChart", diurnalTraces, {
     title: "24-Hour Diurnal Heat Index & Nighttime Cooling Curve (HST)",
     paper_bgcolor: "#1e293b", plot_bgcolor: "#1e293b",
-    font: {color: "#e2e8f0"},
-    xaxis: {title: "Hour of Day (0 = Midnight, 12 = Noon HST)", dtick: 1, gridcolor: "#334155"},
-    yaxis: {title: "Mean HI (°F)", gridcolor: "#334155"}
-  }, {responsive: true});
+    font: { color: "#e2e8f0" },
+    xaxis: { title: "Hour of Day (0 = Midnight, 12 = Noon HST)", dtick: 1, gridcolor: "#334155" },
+    yaxis: { title: "Mean HI (°F)", gridcolor: "#334155" }
+  }, { responsive: true });
+
+  const hash = new URLSearchParams({
+    primary: activeReg,
+    overlay: oReg,
+    metric,
+    mode,
+    start: startDate.value,
+    end: endDate.value
+  });
+  history.replaceState(null, "", `#${hash.toString()}`);
+  updateMapMarkers(activeReg);
 }
 
-sel.addEventListener("change", e => render(e.target.value));
-render("__ALL__");
+function thermalColor(val, metric) {
+  if (typeof val !== "number" || Number.isNaN(val)) return "#64748b";
+  if (metric === "pct_night_hi_75") {
+    if (val >= 60) return "#dc2626";
+    if (val >= 35) return "#f97316";
+    if (val >= 15) return "#facc15";
+    return "#0ea5e9";
+  }
+  if (metric === "peak_hi_f") {
+    if (val >= 110) return "#dc2626";
+    if (val >= 103) return "#f97316";
+    if (val >= 95) return "#facc15";
+    return "#0d9488";
+  }
+  if (val >= 81) return "#dc2626";
+  if (val >= 77) return "#f97316";
+  if (val >= 73) return "#facc15";
+  return "#0ea5e9";
+}
+
+function thermalRadius(peakHi) {
+  if (typeof peakHi !== "number" || Number.isNaN(peakHi)) return 8;
+  const clamped = Math.max(85, Math.min(120, peakHi));
+  return Number((7 + ((clamped - 85) / 35) * 9).toFixed(1));
+}
+
+let hubMapInstance = null;
+let markerLayerGroup = null;
+
+function updateMapMarkers(selectedRegion) {
+  if (!hubMapInstance || !markerLayerGroup) return;
+  markerLayerGroup.clearLayers();
+  const validSites = (SITES || []).filter(
+    s => typeof s.lat === "number" && typeof s.lon === "number"
+  );
+  validSites.forEach(s => {
+    const label = s.public_region_label || s.region || "Monitoring Hub";
+    const sumRow = SUMMARY.find(r => r.public_region_label === label) || {};
+    const meanHi = typeof sumRow.mean_hi_f === "number" ? sumRow.mean_hi_f : null;
+    const peakHi = typeof sumRow.peak_hi_f === "number" ? sumRow.peak_hi_f : null;
+    const nightPct = typeof sumRow.pct_night_hi_75 === "number" ? sumRow.pct_night_hi_75 : null;
+    const elevFt = typeof sumRow.elevation_m === "number"
+      ? Math.round(sumRow.elevation_m * 3.28084)
+      : null;
+    const isSelected = Boolean(selectedRegion && label === selectedRegion);
+
+    const marker = L.circleMarker([s.lat, s.lon], {
+      radius: thermalRadius(peakHi),
+      color: isSelected ? "#ffffff" : "#0f172a",
+      weight: isSelected ? 3 : 1.5,
+      fillColor: thermalColor(meanHi, "mean_hi_f"),
+      fillOpacity: 0.92
+    });
+    const popupHtml = [
+      `<strong>${label}</strong>`,
+      elevFt !== null ? `Elevation: ${elevFt.toLocaleString()} ft` : null,
+      meanHi !== null ? `Mean HI: ${meanHi.toFixed(1)}°F` : null,
+      peakHi !== null ? `Peak HI: ${peakHi.toFixed(1)}°F` : null,
+      nightPct !== null ? `Night ≥75°F HI: ${nightPct.toFixed(1)}%` : null
+    ].filter(Boolean).join("<br>");
+    marker.bindPopup(popupHtml);
+    marker.on("click", () => {
+      if (regions.includes(label)) {
+        primarySel.value = label;
+        render(label);
+      }
+    });
+    marker.addTo(markerLayerGroup);
+  });
+}
+
+function initMap() {
+  const validSites = (SITES || []).filter(
+    s => typeof s.lat === "number" && typeof s.lon === "number"
+  );
+  const center = validSites.length
+    ? [validSites[0].lat, validSites[0].lon]
+    : [19.65, -155.45];
+  hubMapInstance = L.map("hubMap").setView(center, 8);
+  const tileUrl = CARTO_KEY
+    ? `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(CARTO_KEY)}`
+    : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+  const attribution = CARTO_KEY
+    ? "© OpenStreetMap contributors © CARTO"
+    : "Tiles © Esri";
+
+  L.tileLayer(tileUrl, {
+    maxZoom: 19,
+    attribution: attribution
+  }).addTo(hubMapInstance);
+
+  markerLayerGroup = L.layerGroup().addTo(hubMapInstance);
+  updateMapMarkers(primarySel.value);
+
+  const legend = L.control({ position: "bottomright" });
+  legend.onAdd = function() {
+    const div = L.DomUtil.create("div");
+    div.style.cssText =
+      "background:rgba(15,23,42,0.9);color:#f8fafc;padding:7px 9px;" +
+      "border-radius:6px;border:1px solid #334155;font-size:11px;line-height:1.45;";
+    div.innerHTML =
+      "<strong>Mean HI / Size = Peak HI</strong><br>" +
+      '<span style="color:#0ea5e9;">●</span> &lt;73°F &nbsp;' +
+      '<span style="color:#facc15;">●</span> 73–77°F &nbsp;' +
+      '<span style="color:#f97316;">●</span> 77–81°F &nbsp;' +
+      '<span style="color:#dc2626;">●</span> ≥81°F';
+    return div;
+  };
+  legend.addTo(hubMapInstance);
+}
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  const reg = primarySel.value;
+  const rows = filteredDaily(reg);
+  const header = ["public_region_label", "date_hst", "temp_avg_f", "hi_avg_f", "hi_max_f", "wet_bulb_avg_f"];
+  const lines = [header.join(",")].concat(
+    rows.map(r => header.map(h => r[h] ?? "").join(","))
+  );
+  const blob = new Blob([lines.join("\\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${reg.replace(/[^a-z0-9]+/gi, "_")}_${startDate.value}_${endDate.value}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("copyUrlBtn").addEventListener("click", () => {
+  navigator.clipboard?.writeText(window.location.href);
+});
+
+[primarySel, overlaySel, metricSel, modeSel, startDate, endDate].forEach(el => {
+  el.addEventListener("change", () => render(primarySel.value));
+});
+
+if (regions.length) primarySel.value = regions[0];
+if (window.location.hash.length > 1) {
+  const h = new URLSearchParams(window.location.hash.slice(1));
+  if (h.get("primary") && regions.includes(h.get("primary"))) primarySel.value = h.get("primary");
+  if (h.get("overlay")) overlaySel.value = h.get("overlay");
+  if (h.get("metric")) metricSel.value = h.get("metric");
+  if (h.get("mode")) modeSel.value = h.get("mode");
+  if (h.get("start")) startDate.value = h.get("start");
+  if (h.get("end")) endDate.value = h.get("end");
+}
+
+initMap();
+render(primarySel.value);
 </script>
 </body>
 </html>
 """
+
+    @staticmethod
+    def _load_carto_key(web_dir: Path) -> str:
+        """Reads CARTO_BASEMAP_KEY from env or gitignored .env files.
+
+        Args:
+            web_dir: Output web directory used to locate the repository root.
+
+        Returns:
+            Resolved CARTO API key string, or empty string if unset.
+        """
+        env_key = os.getenv("CARTO_BASEMAP_KEY", "").strip()
+        if env_key:
+            return env_key
+
+        root_dir = web_dir.resolve().parent.parent
+        for env_path in (
+            root_dir / "00_Config" / ".env",
+            root_dir / "config" / ".env",
+            root_dir / ".env",
+        ):
+            if not env_path.exists():
+                continue
+            for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                if k.strip() == "CARTO_BASEMAP_KEY":
+                    val = v.strip().strip("'").strip('"')
+                    if val:
+                        return val
+        return ""
 
     @classmethod
     def generate(
@@ -891,8 +1236,28 @@ render("__ALL__");
         daily_df: pd.DataFrame,
         overlap_summary: pd.DataFrame,
         web_dir: Path,
+        sites_geojson_path: Optional[Path] = None,
+        carto_api_key: Optional[str] = None,
     ) -> Path:
-        """Renders self-contained interactive HTML explorer to 04_Outputs/web/index.html."""
+        """Renders interactive HTML explorer to 04_Outputs/web/index.html.
+
+        Args:
+            hourly_df: Master hourly DataFrame across active sites.
+            daily_df: Master daily summary DataFrame across active sites.
+            overlap_summary: Simultaneous overlap benchmark DataFrame.
+            web_dir: Destination directory for static web outputs.
+            sites_geojson_path: Optional path to privacy-safe site GeoJSON.
+            carto_api_key: Optional CARTO basemap API key override.
+
+        Returns:
+            Path to the compiled `index.html` file.
+        """
+        resolved_key: str = (
+            carto_api_key
+            if carto_api_key is not None
+            else cls._load_carto_key(web_dir)
+        )
+
         diurnal_df = (
             hourly_df.groupby(
                 ["public_region_label", "hour_of_day"], as_index=False
@@ -911,6 +1276,32 @@ render("__ALL__");
             ]
         ].copy()
 
+        resolved_geojson = sites_geojson_path
+        if resolved_geojson is None:
+            fallback_geojson = (
+                web_dir.parent / "geojson" / "island_sites_public_2026.geojson"
+            )
+            if fallback_geojson.exists():
+                resolved_geojson = fallback_geojson
+
+        sites_records: list[dict[str, object]] = []
+        if resolved_geojson is not None and resolved_geojson.exists():
+            geo = json.loads(resolved_geojson.read_text(encoding="utf-8"))
+            for feat in geo.get("features", []):
+                geom = feat.get("geometry") or {}
+                coords = geom.get("coordinates") or []
+                props = feat.get("properties") or {}
+                if len(coords) >= 2:
+                    sites_records.append(
+                        {
+                            "lon": coords[0],
+                            "lat": coords[1],
+                            "public_region_label": props.get(
+                                "public_region_label"
+                            ),
+                        }
+                    )
+
         env = jinja2.Environment(autoescape=False)
         tmpl = env.from_string(cls.WEB_TEMPLATE)
         html_out = tmpl.render(
@@ -922,6 +1313,8 @@ render("__ALL__");
             summary_json=overlap_summary.to_json(orient="records"),
             daily_json=public_daily.to_json(orient="records"),
             diurnal_json=diurnal_df.to_json(orient="records"),
+            sites_json=json.dumps(sites_records),
+            carto_key_json=json.dumps(resolved_key),
         )
         index_path = web_dir / "index.html"
         index_path.write_text(html_out, encoding="utf-8")
@@ -1240,6 +1633,7 @@ def run_phase1_synthesis(workspace: ProjectWorkspace) -> dict[str, object]:
         daily_df=daily_df,
         overlap_summary=overlap_df,
         web_dir=workspace.web_dir,
+        sites_geojson_path=geojson_path,
     )
     guide_md, guide_pdf = StaffGuideGenerator.render_guide(
         workspace.outputs_dir

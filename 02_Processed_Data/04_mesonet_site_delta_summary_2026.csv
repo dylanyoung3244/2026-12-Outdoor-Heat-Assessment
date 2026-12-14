@@ -1,12 +1,13 @@
 site_id,public_region_label,hobo_elevation_m,mesonet_station_id,mesonet_station_name,mesonet_elevation_m,distance_km,elevation_diff_m,noon_delta_raw_f,noon_delta_adj_f,night_delta_raw_f,night_delta_adj_f
-MSANDS,Magic Sands Area (Kona),12.19,0246,Kona Ag,446.0,8.18,-433.81,8.55,3.92,7.08,2.45
-Waikoloa,Waikoloa Village,381.0,0254,Kawaihae,113.0,10.84,268.0,2.03,4.89,-4.07,-1.21
+MSANDS,Magic Sands Area (Kona),12.19,0246,Kona Ag,446.0,8.18,-433.81,8.55,3.94,7.08,2.47
+Waikoloa,Waikoloa Village,381.0,0254,Kawaihae,113.0,10.84,268.0,2.03,4.88,-4.07,-1.22
 RedRoad,Lower Puna Coastal,15.24,0204,Pahoa,175.0,12.45,-159.76,3.1,1.4,3.09,1.39
 Waimea,Waimea,813.82,0252,Lalamilo,802.0,0.62,11.82,3.7,3.83,-0.17,-0.04
-Naalehu,Naalehu (Kau),205.74,0231,Kaiholena,631.0,11.8,-425.26,7.41,2.88,5.71,1.18
-HOMEDIA,Kealakehe (Kona),176.78,0241,Keahuolu,537.0,3.06,-360.22,8.06,4.22,7.43,3.59
+Naalehu,Nāʻālehu (Kaʻū),205.74,0231,Kaiholena,631.0,11.8,-425.26,7.41,2.89,5.71,1.19
+HOMEDIA,Kealakehe (Kona),176.78,0241,Keahuolu,537.0,3.06,-360.22,8.06,4.23,7.43,3.6
 Kendra,Hilo Residential,289.56,0281,IPIF,112.0,3.21,177.56,-2.77,-0.88,-3.89,-2.0
 NKohala,North Kohala,164.59,0258,Iole,52.0,5.33,112.59,-0.07,1.13,-1.5,-0.3
-Kanaka,Pahoa,201.17,0204,Pahoa,175.0,0.7,26.17,0.92,1.2,0.63,0.91
-LOEA,Pepeekeo / North Hilo,128.02,0212,Kulaimano,260.0,2.14,-131.98,3.45,2.04,1.27,-0.14
-Molly,Volcano / Upper Mauka Residential,1143.0,0201,Nahuku,1202.0,1.65,-59.0,2.93,2.3,0.84,0.21
+Kanaka,Pāhoa,201.17,0204,Pahoa,175.0,0.7,26.17,0.92,1.2,0.63,0.91
+LOEA,Pepeekeo / North Hilo,128.02,0212,Kulaimano,260.0,2.14,-131.98,3.45,2.05,1.27,-0.13
+Molly,Volcano / Upper Mauka Residential,1143.0,0201,Nahuku,1202.0,1.65,-59.0,2.93,2.3,0.86,0.23
+Laura,Lower Hilo,44.7,0281,IPIF,112.0,2.52,-67.3,5.08,4.36,1.8,1.08

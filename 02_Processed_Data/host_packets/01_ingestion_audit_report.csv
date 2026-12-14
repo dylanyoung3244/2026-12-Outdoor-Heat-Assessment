@@ -10,4 +10,4 @@ serial_number,site_id,is_public_location,bounds_mode,raw_rows,transit_rows_strip
 22330737,Kanaka,False,manifest/manifest,13823,289,0,13534,2026-07-16T11:28:40-10:00,2026-12-04T10:43:40-10:00,62.11,91.83,53.57,201.17,OK
 22330741,LOEA,False,manifest/manifest,13422,289,0,13133,2026-07-20T15:35:45-10:00,2026-12-04T10:35:45-10:00,62.76,87.75,54.33,128.02,OK
 22330722,Molly,False,manifest/manifest,11240,14,0,11226,2026-08-13T09:29:22-10:00,2026-12-08T07:44:22-10:00,51.67,81.28,59.6,1143.0,OK
-PENDING_LAURA,Laura,False,pending,0,0,0,0,,,,,,121.92,Awaiting Molly/Laura logger drop-off
+22330732,Laura,False,manifest/manifest,12184,6,0,12178,2026-08-05T17:31:45-10:00,2026-12-10T13:46:45-10:00,62.94,96.49,46.57,44.7,"pre-retrieval jump (|dT|=10.4F, |dRH|=17.4%)"

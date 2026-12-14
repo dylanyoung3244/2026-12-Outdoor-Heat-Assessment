@@ -55,6 +55,30 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -155.082,
+          19.713
+        ]
+      },
+      "properties": {
+        "public_region_label": "Lower Hilo",
+        "coordinate_precision": "anonymized_regional_jitter_1.3km",
+        "elevation_m": 44.7,
+        "nearest_mesonet_id": "281",
+        "mean_temp_f": 76.73,
+        "mean_rh_pct": 83.82,
+        "mean_hi_f": 79.76,
+        "peak_hi_f": 114.74,
+        "mean_wet_bulb_f": 72.76,
+        "hrs_caution_80f": 839.25,
+        "hrs_extreme_90f": 387.5,
+        "pct_night_hi_75": 32.81
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -155.793,
           19.925
         ]
@@ -108,7 +132,7 @@
         ]
       },
       "properties": {
-        "public_region_label": "Naalehu (Kau)",
+        "public_region_label": "N\u0101\u02bb\u0101lehu (Ka\u02bb\u016b)",
         "coordinate_precision": "exact_public_venue",
         "elevation_m": 205.74,
         "nearest_mesonet_id": "231",
@@ -180,7 +204,7 @@
         ]
       },
       "properties": {
-        "public_region_label": "Pahoa",
+        "public_region_label": "P\u0101hoa",
         "coordinate_precision": "anonymized_regional_jitter_1.3km",
         "elevation_m": 201.17,
         "nearest_mesonet_id": "204",

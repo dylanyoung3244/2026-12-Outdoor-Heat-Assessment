@@ -1,17 +1,17 @@
 Serial_Number	Location_Name	Status	Location_Address	Lat_Long_Deci	Altitude_m
-22246199	HOPE DIA-Mend Ministries Pahala	Never Deployed	"96-2556 Mamalahoa Hwy, Pahala, HI 96777"	19.226717캮 155.458146캷	387.37
-22246200	Magic Sands Hub	Ready	"77-6527 Princess Keelikolani Dr, Kailua-Kona, HI 96740"	19.590391캮 155.970158캷	12.57
-22285494	Beilive it was never used	n/a	n/a	n/a	n/a
-22330721	Waikoloa	Ready	"68-1850 Lina Poepoe St, Waikoloa Village, HI 96738"	19.942090캮 155.785711캷	269.64
-22330722	Molly	Being Delivered (Verify Serial)	"11-3759 Jade Ave, Volcano, HI 96785"	19.422916캮 155.211696캷	1077.09
-22330724	Red Road Resilience Network	Ready	"13-6500 Kalapana Kapoho Beach Rd, P?hoa, HI 96778"	19.415859캮 154.891646캷	16.82
-22330725	Waimea	Ready	"67-1243 Koali'ula Pl, Waimea, HI 96743"	20.015863캮 155.670305캷	814.58
-22330727	Maukaloa St	Hardware Dead	"28-2845 Maukaloa St, Pepeekeo, HI 96783"	19.830633캮 155.103682캷	148.02
-22330728	N???lehu Resilience Hub 	Ready	"95-5695 Hawai?i Belt Rd, Naalehu, HI 96772"	19.059378캮 155.590137캷	218.12
-22330729	HOPE DIA-Mend Ministries Kona	Ready	"74-976 Manawalea Street Apt 8A Kailua Kona, HI 96740"	19.674775캮 155.986844캷	222.91
-22330730	Kendra	Ready	"266 Country Club Dr, Hilo, HI 96720"	19.679304캮 155.158532캷	463.54
-22330732	Laura A.	Being Delivered (Verify Serial)	"371 Haili St, Hilo, HI 96720"	19.720019캮 155.093083캷	44.7
-22330736	North Kohala	Ready	54-3781 Akoni Pule Highway	20.232457캮 155.806923캷	155.13
-22330737	Kanaka Ha멲heo	Ready	"14-3433 Paradise Rd, P?hoa, HI 96778"	19.509073캮 154.910236캷	123
-22330738	Ocean View Community Association 	Hardware Dead	"92-8924 Leilani Cir, Ocean View, HI 96737"	19.097573캮 155.787015캷	653.59
-22330741	Loea Pl	Ready	"28-2864 Loea Pl, Pepeekeo, HI 96783"	19.831998캮 155.107734캷	178.46
+22246199	HOPE DIA-Mend Ministries P훮hala	Never Deployed	96-2556 Mamalahoa Hwy, P훮hala, HI 96777	19.226717째N 155.458146째W	387.37
+22246200	Magic Sands Hub	Active (Offloaded)	77-6527 Princess Keelikolani Dr, Kailua-Kona, HI 96740	19.590391째N 155.970158째W	12.57
+22285494	Unused / Not Deployed			
+22330721	Waikoloa Hub	Active (Offloaded)	68-1850 Lina Poepoe St, Waikoloa Village, HI 96738	19.942090째N 155.785711째W	269.64
+22330722	VERT Coordinator Residence	Active (Offloaded)	11-3759 Jade Ave, Volcano, HI 96785	19.422916째N 155.211696째W	1077.09
+22330724	Red Road Resilience Network	Active (Offloaded)	13-6500 Kalapana Kapoho Beach Rd, P훮hoa, HI 96778	19.415859째N 154.891646째W	16.82
+22330725	Waimea Hub	Active (Offloaded)	67-1243 Koali'ula Pl, Waimea, HI 96743	20.015863째N 155.670305째W	814.58
+22330727	Maukaloa St	Hardware Dead	28-2845 Maukaloa St, Pepeekeo, HI 96783	19.830633째N 155.103682째W	148.02
+22330728	N훮軻훮lehu Resilience Hub	Active (Offloaded)	95-5695 Hawai軻i Belt Rd, N훮軻훮lehu, HI 96772	19.059378째N 155.590137째W	218.12
+22330729	Hope DIA-mend Ministries Coordinator Residence	Active (Offloaded)	74-976 Manawalea Street Apt 8A Kailua Kona, HI 96740	19.674775째N 155.986844째W	222.91
+22330730	Kendra (Upper Hilo / Ka큰mana Hub)	Active (Offloaded)	266 Country Club Dr, Hilo, HI 96720	19.679304째N 155.158532째W	463.54
+22330732	Lower Hilo	Active (Offloaded)	371 Haili St, Hilo, HI 96720	19.720019째N 155.093083째W	44.70
+22330736	North Kohala Hub	Active (Offloaded)	54-3781 Akoni Pule Highway	20.232457째N 155.806923째W	155.13
+22330737	Kanaka Ha軻aheo Resilience Hub	Active (Offloaded)	14-3433 Paradise Rd, P훮hoa, HI 96778	19.509073째N 154.910236째W	123.00
+22330738	Ocean View Community Association	Hardware Dead	92-8924 Leilani Cir, Ocean View, HI 96737	19.097573째N 155.787015째W	653.59
+22330741	Loea Pl / Pepe軻ekeo Hub	Active (Offloaded)	28-2864 Loea Pl, Pepeekeo, HI 96783	19.831998째N 155.107734째W	178.46

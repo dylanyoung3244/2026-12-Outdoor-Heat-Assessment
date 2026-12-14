@@ -1,7 +1,7 @@
 feature,mutual_information_nats
-elevation_m,2.3952
-rh_pct,0.4194
-temp_f,0.3536
-heat_index_f,0.3192
-wet_bulb_f,0.2763
-mixing_ratio_g_kg,0.1513
+elevation_m,2.4825
+rh_pct,0.3951
+temp_f,0.3355
+heat_index_f,0.3055
+wet_bulb_f,0.2659
+mixing_ratio_g_kg,0.1428

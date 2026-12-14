@@ -33,6 +33,7 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 import numpy as np
 import pandas as pd
 
@@ -61,6 +62,41 @@ LOGGER = logging.getLogger(__name__)
 SEA_LEVEL_PRESSURE_HPA: float = 1013.25
 PSYCHROMETER_GAMMA_PER_K: float = 0.000662
 METERS_TO_FEET: float = 3.28084
+
+
+def fit_matplotlib_text_width(
+    text_artist: Text,
+    max_width_px: float,
+    min_fontsize: float = 7.0,
+) -> float:
+    """Shrinks a Matplotlib Text artist's font size until its width fits.
+
+    Args:
+        text_artist: Matplotlib ``Text`` object already added to a
+            figure or axes.
+        max_width_px: Maximum allowed pixel width for the rendered text.
+        min_fontsize: Floor font size in points.
+
+    Returns:
+        Final font size applied to ``text_artist``.
+    """
+    fig = text_artist.get_figure()
+    if fig is None or fig.canvas is None:
+        return float(text_artist.get_fontsize())
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    bbox = text_artist.get_window_extent(renderer=renderer)
+    current_size = float(text_artist.get_fontsize())
+
+    if bbox.width > max_width_px and bbox.width > 0:
+        scaled = max(
+            min_fontsize, current_size * (max_width_px / bbox.width)
+        )
+        text_artist.set_fontsize(round(scaled, 2))
+        fig.canvas.draw()
+
+    return float(text_artist.get_fontsize())
 
 
 class PsychrometricCalculator:
@@ -510,13 +546,16 @@ class MatplotlibPdfBackend(BaseScorecardBackend):
                 fontweight="bold",
                 color="#0f766e",
             )
-            fig1.text(
+            title1 = fig1.text(
                 0.06,
                 0.925,
                 str(meta_row["display_name"]),
                 fontsize=15.5,
                 fontweight="bold",
                 color="#0f172a",
+            )
+            fit_matplotlib_text_width(
+                title1, max_width_px=fig1.bbox.width * 0.88, min_fontsize=8.5
             )
             meta_line = (
                 f"Active: {stats['start_date']} – {stats['end_date']} "
@@ -638,6 +677,25 @@ class MatplotlibPdfBackend(BaseScorecardBackend):
             ax1.grid(True, linestyle="--", alpha=0.35)
             ax1.legend(loc="upper right", fontsize=7.2, ncol=2)
 
+            captions: dict[str, str] = (
+                fallback_payload.get("captions", {})  # type: ignore[assignment]
+            )
+            if captions.get("nighttime_caption"):
+                night_cap_wrapped = "\n".join(
+                    textwrap.wrap(
+                        "How to Read This Chart: "
+                        f"{captions.get('nighttime_caption', '')}",
+                        width=102,
+                    )
+                )
+                fig1.text(
+                    0.06,
+                    0.255,
+                    night_cap_wrapped,
+                    fontsize=7.4,
+                    color="#334155",
+                )
+
             wrapped_rec = "\n".join(
                 textwrap.wrap(str(stats["ventilation_recommendation"]), width=92)
             )
@@ -693,13 +751,16 @@ class MatplotlibPdfBackend(BaseScorecardBackend):
                 fontweight="bold",
                 color="#0f766e",
             )
-            fig2.text(
+            title2 = fig2.text(
                 0.06,
                 0.925,
                 f"{meta_row['display_name']} vs. 2026 Island Cohort",
                 fontsize=14.5,
                 fontweight="bold",
                 color="#0f172a",
+            )
+            fit_matplotlib_text_width(
+                title2, max_width_px=fig2.bbox.width * 0.88, min_fontsize=8.5
             )
 
             ordered = cohort_df.sort_values(
@@ -758,7 +819,23 @@ class MatplotlibPdfBackend(BaseScorecardBackend):
             )
             ax_right.grid(axis="x", linestyle="--", alpha=0.35)
 
-            ax_tbl = fig2.add_axes([0.06, 0.21, 0.88, 0.27])
+            if captions.get("cohort_caption"):
+                cohort_cap_wrapped = "\n".join(
+                    textwrap.wrap(
+                        "How to Read This Chart: "
+                        f"{captions.get('cohort_caption', '')}",
+                        width=102,
+                    )
+                )
+                fig2.text(
+                    0.06,
+                    0.455,
+                    cohort_cap_wrapped,
+                    fontsize=7.4,
+                    color="#334155",
+                )
+
+            ax_tbl = fig2.add_axes([0.06, 0.19, 0.88, 0.24])
             ax_tbl.axis("off")
             ax_tbl.set_title(
                 "Monthly Thermal & Elevation-Corrected Psychrometric Summary",
@@ -836,68 +913,78 @@ class HostScorecardRenderer:
 <head>
 <meta charset="utf-8">
 <style>
-  @page { size: letter portrait; margin: 0.42in 0.48in 0.42in 0.48in; }
+  @page { size: letter portrait; margin: 0.40in 0.46in 0.40in 0.46in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
-    color: #1e293b; font-size: 9.3pt; line-height: 1.38;
+    color: #1e293b; font-size: 9.1pt; line-height: 1.36;
     -webkit-print-color-adjust: exact;
   }
   .page-break { page-break-before: always; break-before: page; }
   .header-bar {
-    border-bottom: 3px solid #0f766e; padding-bottom: 8px; margin-bottom: 12px;
+    border-bottom: 3px solid #0f766e; padding-bottom: 7px; margin-bottom: 10px;
     display: flex; justify-content: space-between; align-items: flex-end;
   }
+  .header-bar > div:first-child {
+    flex: 0 1 74%; max-width: 74%; min-width: 0;
+  }
   .eyebrow {
-    font-size: 7.5pt; font-weight: 700; letter-spacing: 0.08em;
+    font-size: 7.4pt; font-weight: 700; letter-spacing: 0.08em;
     text-transform: uppercase; color: #0f766e;
   }
-  h1 { font-size: 16.5pt; color: #0f172a; margin-top: 2px; }
-  .meta-right { text-align: right; font-size: 8pt; color: #475569; }
+  h1 { font-size: 15.5pt; color: #0f172a; margin-top: 2px; }
+  .auto-fit-title {
+    white-space: nowrap; overflow: hidden; display: block; width: 100%;
+  }
+  .meta-right { text-align: right; font-size: 7.9pt; color: #475569; }
   .meta-strip {
     background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px;
-    padding: 7px 11px; margin-bottom: 12px; font-size: 8.2pt; color: #334155;
+    padding: 6px 10px; margin-bottom: 10px; font-size: 8.1pt; color: #334155;
   }
-  .kpi-grid { display: flex; gap: 8px; width: 100%; margin-bottom: 12px; }
+  .kpi-grid { display: flex; gap: 8px; width: 100%; margin-bottom: 10px; }
   .kpi-card {
     flex: 1; background: #ffffff; border: 1px solid #cbd5e1;
-    border-top: 3.5px solid #0f766e; border-radius: 5px; padding: 8px 9px;
+    border-top: 3.5px solid #0f766e; border-radius: 5px; padding: 7px 9px;
   }
   .kpi-card.warn { border-top-color: #d97706; }
   .kpi-card.danger { border-top-color: #dc2626; }
   .kpi-label {
-    font-size: 7.3pt; text-transform: uppercase; letter-spacing: 0.05em;
+    font-size: 7.2pt; text-transform: uppercase; letter-spacing: 0.05em;
     color: #64748b; font-weight: 700;
   }
-  .kpi-val { font-size: 15.5pt; font-weight: 700; color: #0f172a; margin: 3px 0 2px 0; }
-  .kpi-sub { font-size: 7.4pt; color: #475569; }
+  .kpi-val { font-size: 15pt; font-weight: 700; color: #0f172a; margin: 2px 0; }
+  .kpi-sub { font-size: 7.3pt; color: #475569; }
   h2 {
-    font-size: 11pt; color: #0f172a; margin: 8px 0 5px 0;
+    font-size: 10.6pt; color: #0f172a; margin: 6px 0 4px 0;
     border-left: 3.5px solid #0f766e; padding-left: 7px;
   }
   .chart-box {
-    border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px;
-    background: #ffffff; margin-bottom: 10px; text-align: center;
+    border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 8px;
+    background: #ffffff; margin-bottom: 8px; text-align: center;
   }
   .chart-box img { width: 100%; height: auto; display: block; }
+  .chart-caption {
+    margin-top: 5px; padding-top: 5px; border-top: 1px dashed #cbd5e1;
+    font-size: 7.9pt; line-height: 1.35; color: #334155; text-align: left;
+  }
   .callout {
     background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0f766e;
-    border-radius: 4px; padding: 8px 11px; margin-top: 6px; font-size: 8.6pt;
+    border-radius: 4px; padding: 7px 10px; margin-top: 6px; font-size: 8.4pt;
   }
   .callout strong { color: #0f172a; }
   table.summary-tbl {
-    width: 100%; border-collapse: collapse; font-size: 8.2pt;
-    margin-top: 6px; margin-bottom: 10px;
+    width: 100%; border-collapse: collapse; font-size: 8pt;
+    margin-top: 5px; margin-bottom: 8px;
   }
   table.summary-tbl th {
     background: #0f172a; color: #ffffff; text-align: left;
-    padding: 5px 8px; font-weight: 600;
+    padding: 4px 7px; font-weight: 600;
   }
-  table.summary-tbl td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; }
+  table.summary-tbl td { padding: 4px 7px; border-bottom: 1px solid #e2e8f0; }
   table.summary-tbl tr:nth-child(even) td { background: #f8fafc; }
   .footer-note {
-    margin-top: 8px; font-size: 7.4pt; color: #64748b;
-    border-top: 1px solid #cbd5e1; padding-top: 5px;
+    margin-top: 7px; font-size: 7.2pt; color: #64748b;
+    border-top: 1px solid #cbd5e1; padding-top: 4px;
   }
 </style>
 </head>
@@ -905,8 +992,8 @@ class HostScorecardRenderer:
 
 <div class="header-bar">
   <div>
-    <div class="eyebrow">County of Hawaiʻi • OSCER 2026 Outdoor Heat Assessment</div>
-    <h1>{{ meta.display_name }}</h1>
+    <div class="eyebrow">County of Hawaiʻi • OSCER & Vibrant Hawaiʻi Resilience Hub Network</div>
+    <h1 class="auto-fit-title">{{ meta.display_name }}</h1>
   </div>
   <div class="meta-right">
     <div><strong>Logger Serial:</strong> {{ meta.serial_number }}</div>
@@ -947,6 +1034,7 @@ class HostScorecardRenderer:
 <h2>Nighttime Cooling Deficit & Sleep Recovery Profile (6:00 PM – 6:00 AM HST)</h2>
 <div class="chart-box">
   <img src="data:image/png;base64,{{ charts.night_curve_b64 }}" alt="Nighttime Cooling Deficit Curve">
+  <div class="chart-caption"><strong>How to Read This Chart:</strong> {{ captions.nighttime_caption }}</div>
 </div>
 
 <div class="callout">
@@ -959,7 +1047,7 @@ class HostScorecardRenderer:
 </div>
 
 <div class="footer-note">
-  Page 1 of 2 • Private Host Deliverable prepared by the County of Hawaiʻi Office of Sustainability, Climate, Equity, and Resilience (OSCER). Exact residential coordinates are excluded from all public datasets.
+  Page 1 of 2 • Prepared by County of Hawaiʻi OSCER for participating Vibrant Hawaiʻi Resilience Hubs (vibranthawaii.org/hawaiihubs). Cohort scorecards are shared across participating hubs for peer comparison; exact residential coordinates are excluded from all public datasets.
 </div>
 
 <div class="page-break"></div>
@@ -967,7 +1055,7 @@ class HostScorecardRenderer:
 <div class="header-bar">
   <div>
     <div class="eyebrow">Microclimate Context & Altitude Psychrometrics</div>
-    <h1>{{ meta.display_name }} vs. Island Cohort</h1>
+    <h1 class="auto-fit-title">{{ meta.display_name }} vs. Island Cohort</h1>
   </div>
   <div class="meta-right">
     <div><strong>Site ID:</strong> {{ meta.site_id }}</div>
@@ -978,6 +1066,7 @@ class HostScorecardRenderer:
 <h2>Where Your Microclimate Sat Relative to the 2026 Island Distribution</h2>
 <div class="chart-box">
   <img src="data:image/png;base64,{{ charts.island_context_b64 }}" alt="Site vs Island Context">
+  <div class="chart-caption"><strong>How to Read This Chart:</strong> {{ captions.cohort_caption }}</div>
 </div>
 
 <h2>Monthly Thermal & Elevation-Corrected Psychrometric Breakdown</h2>
@@ -1021,8 +1110,29 @@ class HostScorecardRenderer:
 </div>
 
 <div class="footer-note">
-  Page 2 of 2 • Accompanying clean time-series file: <strong>{{ meta.site_id }}_Heat_Data_2026.csv</strong> (ISO-8601 HST timestamps, transit-scrubbed, calibrated Temp, RH, Heat Index, and Wet-Bulb). Neighboring sites are shown using anonymized regional labels.
+  Page 2 of 2 • Accompanying clean time-series file: <strong>{{ meta.site_id }}_Heat_Data_2026.csv</strong> (ISO-8601 HST timestamps, transit-scrubbed, calibrated Temp, RH, Heat Index, and Wet-Bulb). Shared across Vibrant Hawaiʻi Resilience Hub coordinators; neighboring sites use anonymized regional labels.
 </div>
+
+<script>
+function fitTextToWidth(el, maxPx, minPx = 11, stepPx = 0.5) {
+  if (!el) return;
+  let size = maxPx;
+  el.style.fontSize = `${size}px`;
+  while (el.scrollWidth > el.clientWidth && size > minPx) {
+    size = Math.max(minPx, Number((size - stepPx).toFixed(2)));
+    el.style.fontSize = `${size}px`;
+  }
+}
+
+function fitAllTitles() {
+  document.querySelectorAll(".auto-fit-title").forEach((el) => {
+    fitTextToWidth(el, 21, 11, 0.5);
+  });
+}
+
+fitAllTitles();
+window.addEventListener("beforeprint", fitAllTitles);
+</script>
 
 </body>
 </html>
@@ -1071,6 +1181,58 @@ class HostScorecardRenderer:
         chain.append(MatplotlibPdfBackend())
         return chain
 
+    @staticmethod
+    def _build_chart_captions(
+        display_name: str,
+        kpis: dict[str, object],
+        target_site_id: str,
+        cohort_df: pd.DataFrame,
+    ) -> dict[str, str]:
+        """Builds two-sentence explanations for both scorecard charts.
+
+        Args:
+            display_name: Human-readable host or resilience hub title.
+            kpis: Site KPI dictionary returned by ``_compute_site_kpis``.
+            target_site_id: Identifier for the active site in ``cohort_df``.
+            cohort_df: Island-wide cohort summary DataFrame.
+
+        Returns:
+            Dictionary with ``nighttime_caption`` and ``cohort_caption`` keys.
+        """
+        nighttime_caption: str = (
+            f"The solid red curve tracks {display_name}'s average hourly "
+            "Heat Index (with the shaded teal band showing the middle 50% of "
+            "days) against dry-bulb temperature (dashed blue) and the "
+            "islandwide cohort median (dash-dot gray) from noon through "
+            "11:00 AM. Where the red curve stays above the 75°F dashed "
+            "sleep-comfort line inside the shaded 6:00 PM–6:00 AM nighttime "
+            f"window ({kpis['pct_night_above_75']}% of overnight hours here), "
+            "lingering heat and humidity slow passive nocturnal recovery."
+        )
+
+        ordered = cohort_df.sort_values(
+            "mean_hi_f", ascending=True
+        ).reset_index(drop=True)
+        matches = ordered.index[ordered["site_id"] == target_site_id].tolist()
+        rank_num: int = matches[0] + 1 if matches else 1
+        cohort_size: int = len(ordered)
+
+        cohort_caption: str = (
+            f"The left panel ranks all {cohort_size} monitored Vibrant "
+            "Hawaiʻi cohort hubs from coolest to warmest campaign mean Heat "
+            "Index (bars) alongside single-hour peak Heat Index (dots), "
+            f"placing {display_name} at #{rank_num} of {cohort_size} "
+            f"(peak {kpis['peak_hi_f']}°F HI). The right panel compares the "
+            "share of overnight hours (10:00 PM–6:00 AM) at or above 75°F HI "
+            f"({kpis['pct_night_above_75']}% at this hub), highlighting how "
+            "coastal and leeward hubs retain overnight warmth compared to "
+            "higher-elevation mauka sites."
+        )
+        return {
+            "nighttime_caption": nighttime_caption,
+            "cohort_caption": cohort_caption,
+        }
+
     def render_pdf(
         self,
         site_df: pd.DataFrame,
@@ -1100,15 +1262,24 @@ class HostScorecardRenderer:
         work["hour"] = ts.dt.hour
         work["month_str"] = ts.dt.strftime("%Y-%m (%b)")
 
+        display_name = str(meta_row["display_name"])
+        site_id = str(meta_row["site_id"])
+
         stats = self._compute_site_kpis(work)
         monthly_rows = self._compute_monthly_table(work)
+        captions = self._build_chart_captions(
+            display_name=display_name,
+            kpis=stats,
+            target_site_id=site_id,
+            cohort_df=cohort_summary_df,
+        )
 
         fig_night = self._build_nighttime_cooling_fig(
-            work, cohort_hourly_hi, str(meta_row["display_name"])
+            work, cohort_hourly_hi, display_name
         )
         fig_context = self._build_island_context_fig(
-            str(meta_row["site_id"]),
-            str(meta_row["display_name"]),
+            site_id,
+            display_name,
             cohort_summary_df,
         )
         night_b64 = self._fig_to_base64(fig_night)
@@ -1117,6 +1288,7 @@ class HostScorecardRenderer:
         html_str = self.template.render(
             meta=meta_row.to_dict(),
             stats=stats,
+            captions=captions,
             monthly_rows=monthly_rows,
             charts={
                 "night_curve_b64": night_b64,
@@ -1129,6 +1301,7 @@ class HostScorecardRenderer:
             "work": work,
             "meta_row": meta_row,
             "stats": stats,
+            "captions": captions,
             "monthly_rows": monthly_rows,
             "cohort_summary_df": cohort_summary_df,
             "cohort_hourly_hi": cohort_hourly_hi,
@@ -1358,7 +1531,7 @@ class HostScorecardRenderer:
         ax.set_xticks(x_idx)
         ax.set_xticklabels(x_labels, fontsize=7.5)
         ax.set_ylabel("Temp / Heat Index (°F)", fontsize=8.5, fontweight="bold")
-        ax.set_title(
+        title_artist = ax.set_title(
             f"Diurnal Cycle & Nighttime Heat Retention — {display_name}",
             fontsize=9.5,
             fontweight="bold",
@@ -1367,6 +1540,9 @@ class HostScorecardRenderer:
         ax.grid(True, linestyle="--", alpha=0.35)
         ax.legend(loc="upper right", fontsize=6.8, ncol=2, framealpha=0.92)
         fig.tight_layout()
+        fit_matplotlib_text_width(
+            title_artist, max_width_px=fig.bbox.width * 0.92, min_fontsize=7.0
+        )
         return fig
 
     @staticmethod
@@ -1442,13 +1618,18 @@ class HostScorecardRenderer:
         )
         ax2.grid(axis="x", linestyle="--", alpha=0.35)
 
-        fig.suptitle(
+        suptitle_artist = fig.suptitle(
             f"Anonymized Island-Wide Microclimate Comparison ({display_name})",
             fontsize=9.3,
             fontweight="bold",
             y=0.99,
         )
         fig.tight_layout()
+        fit_matplotlib_text_width(
+            suptitle_artist,
+            max_width_px=fig.bbox.width * 0.94,
+            min_fontsize=7.0,
+        )
         return fig
 
     @staticmethod
