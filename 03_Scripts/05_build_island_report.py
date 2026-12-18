@@ -228,7 +228,7 @@ class IslandReportBuilder:
     <div class="kpi">
       <div class="kpi-lbl">Overlap Temp Span</div>
       <div class="kpi-num">{{ kpis.min_mean_t }}°F – {{ kpis.max_mean_t }}°F</div>
-      <div class="kpi-sub">108-day site mean dry-bulb</div>
+      <div class="kpi-sub">{{ kpis.overlap_days }}-day site mean dry-bulb</div>
     </div>
     <div class="kpi alert">
       <div class="kpi-lbl">Highest Campaign HI</div>
@@ -700,7 +700,10 @@ class IslandReportBuilder:
             fig2 = plt.figure(figsize=(8.5, 11.0), dpi=180)
             ax = fig2.add_axes([0.05, 0.12, 0.90, 0.78])
             ax.axis("off")
-            ax.set_title("11-Site Overlap & Mesonet Delta Summary", fontweight="bold")
+            ax.set_title(
+                f"{len(matrix_rows)}-Site Overlap & Mesonet Delta Summary",
+                fontweight="bold",
+            )
             cols = ["Site", "Region", "Elev(m)", "Mean T", "Mean HI", "Peak HI", "Night>=75%", "Noon dT_adj", "Night dT_adj"]
             tbl_data = [
                 [

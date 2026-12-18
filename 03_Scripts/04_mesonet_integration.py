@@ -4,7 +4,7 @@ This module executes Phase 2 of the 2026 Outdoor Heat Assessment:
   1. Spatial & Psychrometric Regime EDA (runs immediately on master_hourly_2026):
      - Contrasts Windward (high RH, low VPD, moisture-cushioned nights) vs.
        Leeward (intense insolation, high VPD, sensible heat storage) and
-       Upcountry Mauka regimes across the 108-day simultaneous overlap window.
+       Upcountry Mauka regimes across the simultaneous overlap window.
      - Fits Ordinary Least Squares (OLS) elevation lapse-rate models comparing
        Daytime (10:00–16:00 HST) vs. Nighttime (22:00–05:00 HST) cooling slopes,
        quantifying the elevation threshold required for nocturnal sleep relief.
@@ -256,6 +256,7 @@ class SpatialRegimeAnalyzer:
         bounds = work.groupby("site_id")["ts"].agg(["min", "max"])
         ov_start = bounds["min"].max().ceil("D")
         ov_end = bounds["max"].min().floor("D")
+        overlap_days: int = max(0, int((ov_end - ov_start).days))
         ov = work[(work["ts"] >= ov_start) & (work["ts"] < ov_end)].copy()
 
         ov["is_day_peak"] = ov["hour_of_day"].between(10, 16)
@@ -312,6 +313,7 @@ class SpatialRegimeAnalyzer:
         regime_df["elevation_ft"] = (
             regime_df["elevation_m"] * METERS_TO_FEET
         ).round(0)
+        regime_df["overlap_days"] = overlap_days
         regime_df["macro_regime"] = regime_df["site_id"].map(
             lambda s: MACRO_REGIME_BY_SITE.get(str(s), "Windward / Other")
         )
@@ -450,9 +452,17 @@ class SpatialRegimeAnalyzer:
         )
         ax2.grid(True, linestyle="--", alpha=0.35)
 
+        ov_days = (
+            int(regime_df["overlap_days"].iloc[0])
+            if "overlap_days" in regime_df.columns and not regime_df.empty
+            else 0
+        )
+        ov_lbl = (
+            f"{ov_days}-Day Overlap" if ov_days > 0 else "Simultaneous Overlap"
+        )
         fig.suptitle(
             "Phase 2 Spatial EDA — Windward vs. Leeward Psychrometric "
-            "Regimes (108-Day Overlap)",
+            f"Regimes ({ov_lbl})",
             fontsize=11.8,
             fontweight="bold",
             y=1.01,
@@ -1427,7 +1437,16 @@ def main(argv: Optional[list[str]] = None) -> None:
     )
     results = run_phase2_pipeline(workspace)
 
-    print("\n=== PHASE 2 SPATIAL & PSYCHROMETRIC REGIMES (108-DAY OVERLAP) ===")
+    reg_df = results["regime_summary"]
+    ov_days = (
+        int(reg_df["overlap_days"].iloc[0])
+        if "overlap_days" in reg_df.columns and not reg_df.empty
+        else 0
+    )
+    ov_lbl = (
+        f"{ov_days}-DAY OVERLAP" if ov_days > 0 else "SIMULTANEOUS OVERLAP"
+    )
+    print(f"\n=== PHASE 2 SPATIAL & PSYCHROMETRIC REGIMES ({ov_lbl}) ===")
     cols = [
         "site_id",
         "public_region_label",

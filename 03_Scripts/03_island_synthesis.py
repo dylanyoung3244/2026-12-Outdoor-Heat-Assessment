@@ -717,9 +717,20 @@ class ProxyAndSynthesisVisualizer:
         ax2.set_ylabel(
             "% of Nighttime Hours (10 PM – 6 AM) >= 75°F HI", fontweight="bold"
         )
+        overlap_days = (
+            int(overlap_summary["overlap_days"].iloc[0])
+            if "overlap_days" in overlap_summary.columns
+            and not overlap_summary.empty
+            else 0
+        )
+        overlap_lbl = (
+            f"{overlap_days}-Day Overlap"
+            if overlap_days > 0
+            else "Simultaneous Overlap"
+        )
         ax2.set_title(
             "Elevation Lapse vs. Overnight Humidity & Thermal Sleep "
-            "Disruption (108-Day Overlap)",
+            f"Disruption ({overlap_lbl})",
             fontsize=11,
             fontweight="bold",
         )
@@ -1666,7 +1677,18 @@ def main(argv: Optional[list[str]] = None) -> None:
     )
     results = run_phase1_synthesis(workspace)
 
-    print("\n=== 108-DAY SIMULTANEOUS OVERLAP BENCHMARK ===")
+    ov_df = results["overlap_summary"]
+    ov_days = (
+        int(ov_df["overlap_days"].iloc[0])
+        if "overlap_days" in ov_df.columns and not ov_df.empty
+        else 0
+    )
+    ov_banner = (
+        f"{ov_days}-DAY SIMULTANEOUS OVERLAP BENCHMARK"
+        if ov_days > 0
+        else "SIMULTANEOUS OVERLAP BENCHMARK"
+    )
+    print(f"\n=== {ov_banner} ===")
     print(results["overlap_summary"].to_string(index=False))
     print("\n=== VIF MULTICOLLINEARITY AUDIT ===")
     print(results["vif_diagnostics"].to_string(index=False))
